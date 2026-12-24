@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WIL EVENTOS — Espaço para festas e eventos em Teresina-PI</title>
-<meta name="description" content="Espaço para festas e eventos particulares no Satélite, Teresina-PI. Até 300 convidados em dois ambientes. Veja as datas livres e monte seu orçamento na hora, sem cadastro.">
+<meta name="description" content="Espaço para festas e eventos particulares no Satélite, Teresina-PI. Salão coberto para até 300 convidados, piscina e churrasqueira. Veja as datas livres e monte seu orçamento na hora, sem cadastro.">
 <meta property="og:title" content="WIL EVENTOS — Espaço para eventos em Teresina">
 <meta property="og:description" content="Até 300 convidados, dois ambientes. Veja as datas livres e monte seu orçamento na hora.">
-<meta property="og:image" content="https://wileventos.com.br/logo.png">
+<meta property="og:image" content="https://wileventos.com.br/fotos/piscina.jpg">
 <meta property="og:url" content="https://wileventos.com.br/">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#005335">
@@ -40,7 +40,7 @@ h2{font-size:26px;line-height:1.2}
 .botao svg{flex:0 0 auto}
 
 /* lugar da foto (enquanto as fotos reais não chegam) */
-.foto{position:relative;margin:0;border-radius:20px;overflow:hidden;background:var(--creme);border:2px dashed #d9bf73;display:flex;align-items:center;justify-content:center}
+.foto{position:relative;margin:0;border-radius:20px;overflow:hidden;background:var(--creme);display:flex;align-items:center;justify-content:center}
 .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .foto .vaga{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px;text-align:center;color:#8a6d1c;font-size:13px;font-weight:700}
 .foto .vaga svg{opacity:.8}
@@ -123,7 +123,8 @@ body{padding-bottom:84px}
   section{padding:56px 0}
   h2{font-size:32px}
   .capa{padding:48px 0 56px}
-  .capa .largura{grid-template-columns:1.05fr 1fr;align-items:center;gap:48px}
+  .capa .largura{grid-template-columns:1.2fr 1fr;align-items:center;gap:40px}
+  .fato span{white-space:nowrap;font-size:12.5px}
   .capa .foto{order:2;aspect-ratio:5/4}
   .capa h1{font-size:46px}
   .capa .acoes{flex-direction:row}
@@ -131,7 +132,7 @@ body{padding-bottom:84px}
   .galeria{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);grid-auto-columns:auto;overflow:visible;margin:0;padding:24px 0 0}
   .galeria .foto{aspect-ratio:4/3}
   .dica{display:none}
-  .itens{grid-template-columns:repeat(3,1fr)}
+  .itens{grid-template-columns:repeat(4,1fr)}
   .passos{grid-template-columns:repeat(4,1fr)}
   .passos li{flex-direction:column}
   .passos li::before{flex:0 0 auto;width:40px}
@@ -158,18 +159,18 @@ body{padding-bottom:84px}
   <!-- CAPA -->
   <section class="capa">
     <div class="largura">
-      <figure class="foto" data-foto="capa"><div class="vaga"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Foto principal: o salão montado para uma festa</div></figure>
+      <figure class="foto" data-foto="capa"><img src="fotos/salao-amplo-p.jpg" srcset="fotos/salao-amplo-p.jpg 700w, fotos/salao-amplo.jpg 1400w" sizes="(min-width:900px) 520px, 90vw" alt="Salão coberto do WIL EVENTOS, amplo, com piso claro e estrutura metálica" style="object-position:center 65%" decoding="async"></figure>
       <div>
         <h1>Espaço para festas e eventos em Teresina</h1>
-        <p class="sub">Até 300 convidados em dois ambientes, no bairro Satélite. Veja as datas livres e monte seu orçamento na hora, sem cadastro.</p>
+        <p class="sub">Salão coberto para até 300 convidados, piscina e churrasqueira, no bairro Satélite. Veja as datas livres e monte seu orçamento na hora, sem cadastro.</p>
         <div class="acoes">
           <a class="botao" href="agenda/">Ver datas e montar orçamento</a>
           <a class="botao claro" id="zapCapa" href="https://wa.me/556192488447?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20WIL%20EVENTOS."><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>WhatsApp</a>
         </div>
         <div class="fatos">
           <div class="fato"><b>até 300</b><span>convidados</span></div>
-          <div class="fato"><b>2</b><span>ambientes</span></div>
-          <div class="fato"><b>3 horas</b><span>antes para montar</span></div>
+          <div class="fato"><b>Piscina</b><span>e churrasqueira</span></div>
+          <div class="fato"><b>3h antes</b><span>para montar</span></div>
           <div class="fato"><b id="aPartir">R$ 700</b><span>a partir de</span></div>
         </div>
       </div>
@@ -181,12 +182,12 @@ body{padding-bottom:84px}
     <div class="largura">
       <h2>Conheça o espaço</h2>
       <div class="galeria" aria-label="Fotos do espaço">
-        <figure class="foto" data-foto="1"><div class="vaga">Fachada e entrada</div></figure>
-        <figure class="foto" data-foto="2"><div class="vaga">Salão principal montado</div></figure>
-        <figure class="foto" data-foto="3"><div class="vaga">Segundo ambiente</div></figure>
-        <figure class="foto" data-foto="4"><div class="vaga">Mesas e cadeiras</div></figure>
-        <figure class="foto" data-foto="5"><div class="vaga">Cozinha com fogão industrial</div></figure>
-        <figure class="foto" data-foto="6"><div class="vaga">Uma festa decorada</div></figure>
+        <figure class="foto" data-foto="1"><img src="fotos/piscina-p.jpg" srcset="fotos/piscina-p.jpg 700w, fotos/piscina.jpg 1400w" sizes="(min-width:900px) 520px, 90vw" alt="Piscina com a casa e a churrasqueira ao fundo, em dia de sol" style="object-position:center" loading="lazy" decoding="async"></figure>
+        <figure class="foto" data-foto="2"><img src="fotos/salao-logo-p.jpg" srcset="fotos/salao-logo-p.jpg 700w, fotos/salao-logo.jpg 1400w" sizes="(min-width:900px) 520px, 90vw" alt="Salão coberto com o logo do WIL EVENTOS na parede" style="object-position:center 60%" loading="lazy" decoding="async"></figure>
+        <figure class="foto" data-foto="3"><img src="fotos/salao-entrada-p.jpg" srcset="fotos/salao-entrada-p.jpg 700w, fotos/salao-entrada.jpg 1400w" sizes="(min-width:900px) 520px, 90vw" alt="Vista do salão a partir da entrada, com a piscina à esquerda" style="object-position:center 60%" loading="lazy" decoding="async"></figure>
+        <figure class="foto" data-foto="4"><img src="fotos/churrasqueira-p.jpg" srcset="fotos/churrasqueira-p.jpg 700w, fotos/churrasqueira.jpg 1400w" sizes="(min-width:900px) 520px, 90vw" alt="Churrasqueira coberta ao lado da piscina" style="object-position:center" loading="lazy" decoding="async"></figure>
+        <figure class="foto" data-foto="5"><img src="fotos/cozinha-p.jpg" srcset="fotos/cozinha-p.jpg 700w, fotos/cozinha.jpg 1400w" sizes="(min-width:900px) 520px, 90vw" alt="Cozinha com bancadas e freezer" style="object-position:center 60%" loading="lazy" decoding="async"></figure>
+        <figure class="foto" data-foto="6"><img src="fotos/area-verde-p.jpg" srcset="fotos/area-verde-p.jpg 700w, fotos/area-verde.jpg 1400w" sizes="(min-width:900px) 520px, 90vw" alt="Área externa com mangueira, piscina e pula-pula" style="object-position:center" loading="lazy" decoding="async"></figure>
       </div>
       <p class="dica">Arraste para o lado para ver mais fotos</p>
     </div>
@@ -198,9 +199,11 @@ body{padding-bottom:84px}
       <h2>O que tem no espaço</h2>
       <p class="sub">Tudo o que já vem incluído no valor da locação.</p>
       <div class="itens">
-        <div class="item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.6c2.6.2 4.4 2 5 5.4"/></svg><b>Até 300 convidados</b><span>Distribuídos em dois ambientes</span></div>
+        <div class="item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.6c2.6.2 4.4 2 5 5.4"/></svg><b>Até 300 convidados</b><span>Salão coberto e área externa</span></div>
         <div class="item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18M5 9v11M19 9v11M8 9V6h8v3"/></svg><b>25 mesas</b><span>Prontas para montar do seu jeito</span></div>
         <div class="item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v9h10V3M7 12v9M17 12v9M7 16h10"/></svg><b>64 cadeiras</b><span>Para acomodar seus convidados</span></div>
+        <div class="item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17c1.7 0 1.7 1.5 3.3 1.5S7 17 8.7 17s1.7 1.5 3.3 1.5S13.7 17 15.3 17s1.7 1.5 3.4 1.5S20.3 17 22 17"/><path d="M8 14V5.5a2 2 0 0 1 4 0M16 14V5.5a2 2 0 0 0-4 0M8 9h8"/></svg><b>Piscina</b><span>Na área externa, ao lado do salão</span></div>
+        <div class="item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0zM8 19l-2 3M16 19l2 3M9 7c0-1.5 1-2 1-3.5M13 7c0-1.5 1-2 1-3.5"/></svg><b>Churrasqueira</b><span>Coberta, perto da piscina</span></div>
         <div class="item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 12h18M8 4.5h.01M12 4.5h.01M16 4.5h.01"/></svg><b>Fogão industrial</b><span>Traga seu botijão de gás</span></div>
         <div class="item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 10h14M9 6v2M9 13v3"/></svg><b>Freezer</b><span>Para bebidas e comidas da festa</span></div>
         <div class="item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><b>Som liberado</b><span>Até o fim do horário contratado</span></div>
@@ -278,7 +281,7 @@ body{padding-bottom:84px}
             <a class="botao claro" href="https://wa.me/556192488447?text=Ol%C3%A1!%20Quero%20agendar%20uma%20visita%20ao%20WIL%20EVENTOS.">Agendar visita</a>
           </div>
         </div>
-        <figure class="foto" data-foto="7" style="aspect-ratio:16/10"><div class="vaga">Foto da fachada vista da rua</div></figure>
+        <figure class="foto" data-foto="7" style="aspect-ratio:16/10"><img src="fotos/piscina-casa-p.jpg" srcset="fotos/piscina-casa-p.jpg 700w, fotos/piscina-casa.jpg 1400w" sizes="(min-width:900px) 520px, 90vw" alt="Área da piscina com a casa de apoio" style="object-position:center 70%" loading="lazy" decoding="async"></figure>
       </div>
     </div>
   </section>
