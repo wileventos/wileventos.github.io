@@ -80,6 +80,11 @@ textarea.campo{height:88px;padding:12px 14px;resize:none}
 .nota{text-align:center;font-size:12px;line-height:1.45;color:#5b6e66}
 .indisponivel{display:flex;flex-direction:column;gap:12px;align-items:stretch;text-align:center;padding:24px 18px;background:#fff;border-radius:20px}
 .indisponivel b{font-size:17px;color:var(--verde-esc)}
+.regras{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:14px;background:#fff;border:1.5px solid var(--linha)}
+.regras b{font-size:14px;color:var(--verde-esc)}
+.regras ul{margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.45;color:#33463e}
+.empresa{max-width:480px;margin:0 auto;padding:16px 16px 28px;border-top:1px solid var(--linha);text-align:center;font-size:12px;line-height:1.6;color:#5b6e66}
+.empresa a{color:var(--verde);font-weight:700}
 .oculto{display:none!important}
 </style>
 </head>
@@ -94,7 +99,7 @@ textarea.campo{height:88px;padding:12px 14px;resize:none}
   <section id="telaCalendario" class="tela">
     <div>
       <h1>Escolha a data do seu evento</h1>
-      <p class="sub">Toque numa data livre, monte seu horário e envie seus dados pelo WhatsApp.</p>
+      <p class="sub">Toque numa data livre, monte seu horário e veja o valor na hora. Sem cadastro.</p>
     </div>
     <div id="carregando" class="indisponivel"><b>Carregando a agenda…</b></div>
     <div id="indisponivel" class="indisponivel oculto">
@@ -172,21 +177,25 @@ textarea.campo{height:88px;padding:12px 14px;resize:none}
         <div style="min-width:0"><b id="resumoNome"></b><span id="resumoHorario"></span></div>
         <button type="button" class="botao claro" data-ir="telaHorario" style="min-height:44px;padding:0 12px;flex:0 0 auto">Alterar</button>
       </div>
-      <p class="sub" style="margin:0">Preencha os dados abaixo. Eles são usados no orçamento e no contrato.</p>
+      <p class="sub" style="margin:0">Para o orçamento, só pedimos seu nome e WhatsApp. CPF e endereço ficam para o contrato, se você decidir fechar.</p>
       <div class="form">
-        <div class="inteiro"><label for="nome">Nome completo *</label><input id="nome" class="campo" type="text" autocomplete="name" maxlength="80"><p class="msg oculto"></p></div>
-        <div><label for="cpf">CPF *</label><input id="cpf" class="campo" type="text" inputmode="numeric" maxlength="14" placeholder="000.000.000-00"><p class="msg oculto"></p></div>
-        <div><label for="telefone">Telefone *</label><input id="telefone" class="campo" type="tel" inputmode="numeric" autocomplete="tel" maxlength="15" placeholder="(86) 90000-0000"><p class="msg oculto"></p></div>
-        <div class="inteiro"><label for="endereco">Endereço *</label><input id="endereco" class="campo" type="text" autocomplete="address-line1" maxlength="100" placeholder="Rua, avenida…"><p class="msg oculto"></p></div>
-        <div><label for="numero">Número *</label><input id="numero" class="campo" type="text" maxlength="8" placeholder="123 ou S/N"><p class="msg oculto"></p></div>
-        <div><label for="cep">CEP *</label><input id="cep" class="campo" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="64000-000"><p class="msg oculto"></p></div>
-        <div class="inteiro"><label for="bairro">Bairro *</label><input id="bairro" class="campo" type="text" maxlength="60"><p class="msg oculto"></p></div>
+        <div class="inteiro"><label for="nome">Nome e sobrenome *</label><input id="nome" class="campo" type="text" autocomplete="name" maxlength="80"><p class="msg oculto"></p></div>
+        <div class="inteiro"><label for="telefone">WhatsApp *</label><input id="telefone" class="campo" type="tel" inputmode="numeric" autocomplete="tel" maxlength="15" placeholder="(86) 90000-0000"><p class="msg oculto"></p></div>
         <div class="inteiro"><label for="tipo">Tipo de evento *</label><input id="tipo" class="campo" type="text" maxlength="60" placeholder="Aniversário, casamento, confraternização…"><p class="msg oculto"></p></div>
         <div class="inteiro"><label for="obs">Observações</label><textarea id="obs" class="campo" maxlength="300" placeholder="Algo que devemos saber?"></textarea></div>
       </div>
+      <div class="regras">
+        <b>Como funciona a reserva</b>
+        <ul>
+          <li>A data só fica garantida após o pagamento do sinal.</li>
+          <li>O restante é pago até as 12h do dia útil anterior ao evento.</li>
+          <li>Em caso de desistência, o sinal não é devolvido.</li>
+          <li>Precisa mudar a data? Avise com 30 dias de antecedência e negociamos uma nova data, conforme a agenda.</li>
+        </ul>
+      </div>
       <div id="resumoErro" class="resumo-erro oculto" role="alert"></div>
-      <button type="submit" class="botao"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Enviar pelo WhatsApp</button>
-      <div class="nota">Seus dados vão trancados para o WIL EVENTOS e para o WhatsApp de reservas. A data só fica garantida após o pagamento do sinal.</div>
+      <button type="submit" class="botao"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Gerar meu orçamento</button>
+      <div class="nota">Seu nome e WhatsApp vão protegidos e só a equipe do WIL EVENTOS vê. <a href="privacidade/" style="color:var(--verde);font-weight:700">Política de privacidade</a></div>
     </form>
   </section>
 
@@ -200,6 +209,7 @@ textarea.campo{height:88px;padding:12px 14px;resize:none}
     <button type="button" class="botao claro" id="btnNova">Ver o calendário de novo</button>
   </section>
 </main>
+<footer class="empresa">WIL EVENTOS · CNPJ 50.135.850/0001-75<br>Espaço para eventos · Teresina-PI<br><a href="privacidade/">Política de privacidade</a></footer>
 
 <script src="precos.js"></script>
 <script src="campos.js"></script>
@@ -211,7 +221,7 @@ textarea.campo{height:88px;padding:12px 14px;resize:none}
   var WHATS = '556192488447'; // conta registrada no formato antigo (sem o nono dígito)
   var MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
   var SEMANA=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
-  var CAMPOS=['nome','cpf','telefone','endereco','numero','cep','bairro','tipo','obs'];
+  var CAMPOS=['nome','telefone','tipo','obs'], OPCIONAIS=['cpf','endereco','numero','cep','bairro'];
   var P=window.WilPrecos, C=window.WilCampos;
   var cfg=P.normalizar(null), reservados={}, mesOffset=0, dataEscolhida='', ini=9, fim=19, tentou=false, chaveSite=null, qtd={}, ultimo=null;
   var NUVEM={projeto:'wil-eventos',chave:'AIzaSyB8XrRPAdCFMSlKkxDQNfeXkkFGY5QXD-g'};
@@ -323,7 +333,7 @@ textarea.campo{height:88px;padding:12px 14px;resize:none}
 
   // ---------- Dados com travas ----------
   CAMPOS.forEach(function(c){
-    $(c).addEventListener('input',function(){var el=$(c),novo=C.MASCARA[c](el.value);if(novo!==el.value)el.value=novo;if(tentou)mostrarErros(C.validar(ler()));});
+    $(c).addEventListener('input',function(){var el=$(c),novo=C.MASCARA[c](el.value);if(novo!==el.value)el.value=novo;if(tentou)mostrarErros(C.validar(ler(),OPCIONAIS));});
   });
   function ler(){var d={};CAMPOS.forEach(function(c){d[c]=String($(c).value||'').trim();});return d;}
   function mostrarErros(e){
@@ -332,26 +342,12 @@ textarea.campo{height:88px;padding:12px 14px;resize:none}
     $('resumoErro').textContent=n===1?'Corrija o campo destacado para enviar.':'Corrija os '+n+' campos destacados para enviar.';
     $('resumoErro').classList.toggle('oculto',n===0);
   }
-  // Formato fixo: o sistema WIL EVENTOS e o link de orçamento leem esta mensagem.
-  function mensagem(d){
-    var c=P.calcular(cfg,ini,fim), nome=P.nomeAtalho(cfg,ini,fim)||'Horário personalizado';
-    var l=['Olá! Quero solicitar uma data no WIL EVENTOS.','','*SOLICITAÇÃO DE EVENTO — WIL EVENTOS*',
-      'Data: '+br(dataEscolhida),
-      'Período: '+nome+' ('+c.horas+' horas)',
-      'Início: '+P.hhmm(c.ini),
-      'Término: '+P.hhmm(c.fim)+(c.fim>=24?' (dia seguinte)':''),
-      'Valor estimado: '+P.brl(c.total),
-      'Tipo de evento: '+d.tipo,'Nome: '+d.nome,'CPF: '+d.cpf,'Telefone: '+d.telefone,
-      'Endereço: '+d.endereco,'Número: '+d.numero,'Bairro: '+d.bairro,'CEP: '+d.cep];
-    if(d.obs) l.push('Observações: '+d.obs.replace(/\s*\n\s*/g,' '));
-    return l.join('\n');
-  }
   // Mesmo formato do orçamento da Wil: o sistema lê este texto ("Colar solicitação" ou pelo número).
   function itensEscolhidos(){return cfg.adicionais.filter(function(a){return qtd[a.nome]>0;}).map(function(a){return{desc:a.nome,qtd:qtd[a.nome],valor:a.valor};});}
   function resumoOrcamento(d,codigo){
     var c=P.calcular(cfg,ini,fim), its=itensEscolhidos(), tot=Math.round((c.total+somaAdicionais())*100)/100;
     var l=['*ORÇAMENTO WIL EVENTOS Nº '+codigo+'*','Data: '+br(dataEscolhida),'Início: '+P.hhmm(c.ini),'Término: '+P.hhmm(c.fim)+(c.fim>=24?' (dia seguinte)':''),
-      'Tipo de evento: '+d.tipo,'Nome: '+d.nome,'CPF: '+d.cpf,'Telefone: '+d.telefone,'Endereço: '+d.endereco,'Número: '+d.numero,'Bairro: '+d.bairro,'CEP: '+d.cep,
+      'Tipo de evento: '+d.tipo,'Nome: '+d.nome,'Telefone: '+d.telefone,
       'Valor da locação: '+P.brl(c.total)];
     its.forEach(function(i){l.push('Adicional: '+i.desc+' | '+i.qtd+' | '+P.brl(i.valor));});
     l.push('Total: '+P.brl(tot));
@@ -367,7 +363,7 @@ textarea.campo{height:88px;padding:12px 14px;resize:none}
   }
   $('form').addEventListener('submit',function(ev){
     ev.preventDefault(); tentou=true;
-    var d=ler(), e=C.validar(d); mostrarErros(e);
+    var d=ler(), e=C.validar(d,OPCIONAIS); mostrarErros(e);
     if(Object.keys(e).length){var p=$(Object.keys(e)[0]);if(p)p.focus();return;}
     var codigo=WilCriptoPublica.novoCodigo(), r=resumoOrcamento(d,codigo); ultimo={codigo:codigo,d:d,r:r,data:dataEscolhida};
     var curta='Olá! Fiz o orçamento *'+codigo+'* no site do WIL EVENTOS.\nData: '+br(dataEscolhida)+' · '+P.hh(r.c.ini)+' às '+P.hh(r.c.fim)+'\nTotal: '+P.brl(r.total)+'\nQuero fechar!';

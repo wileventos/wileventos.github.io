@@ -74,6 +74,11 @@ nav button.ativo{background:var(--amarelo);color:var(--verde);font-weight:700}
 .toast path{fill:none;stroke:var(--verde);stroke-width:3;stroke-linecap:round;stroke-dasharray:24;stroke-dashoffset:24;animation:des .42s .12s ease-out forwards}
 @keyframes ent{from{opacity:0;transform:translateY(14px)}}@keyframes des{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.toast,.toast path{animation:none;stroke-dashoffset:0}.deslize .frente{transition:none}}
+.esq i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,#f3ead2 0%,#fbf5e6 40%,#f3ead2 80%);background-size:300% 100%;animation:brilho 1.3s ease-in-out infinite}
+.kpi.esq{justify-content:center;gap:12px}.esq .e1{width:62%}.esq .e2{width:48%;height:20px}.esq .e3{width:38%}
+.cartao.esq{display:flex;flex-direction:column;gap:14px}.esq-linha{display:flex;align-items:center;gap:12px}.esq-linha>div{flex:1;display:flex;flex-direction:column;gap:8px}.esq .eq{width:44px;height:44px;border-radius:10px;flex:0 0 auto}
+@keyframes brilho{0%{background-position:100% 0}100%{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.esq i{animation:none}}
 </style>
 </head>
 <body>

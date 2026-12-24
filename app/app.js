@@ -13,7 +13,7 @@ const hojeISO = () => { const d = new Date(); return new Date(d.getTime() - d.ge
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 const SEMANA = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
 
-const estado = { nuvem: null, usuario: null, chave: null, empresa: {}, eventos: [], pendentes: [], doCache: false, tela: 'hoje', diaSel: null, mesCal: null, pararEventos: null, pararPendentes: null, precos: null };
+const estado = { nuvem: null, usuario: null, chave: null, empresa: {}, eventos: [], pendentes: [], doCache: false, tela: 'hoje', diaSel: null, mesCal: null, pararEventos: null, pararPendentes: null, precos: null, carregou: false };
 
 function mostrar(html, titulo = 'WIL EVENTOS', voltar = null, sub = '') {
   $('#tela').innerHTML = html; $('#titulo').textContent = titulo; $('#subtitulo').textContent = sub;
@@ -84,7 +84,7 @@ async function comecar() {
       let p = {}; try { p = d.pessoal ? await decifrar(d.pessoal, estado.chave) : {}; } catch (_e) { p = { cliente: '(não foi possível abrir)' }; }
       abertos.push({ ...d, pessoal: p });
     }
-    estado.eventos = abertos.sort((a, b) => String(a.data).localeCompare(String(b.data)));
+    estado.eventos = abertos.sort((a, b) => String(a.data).localeCompare(String(b.data))); estado.carregou = true;
     atualizarRede(); redesenhar();
   }, (e) => { mostrar(aviso('erro', 'A nuvem recusou o acesso desta conta: ' + (e.message || e))); });
   estado.pararPendentes = estado.nuvem.ouvirLancamentosPendentes((l) => { estado.pendentes = l; redesenhar(); }, () => {});
@@ -93,9 +93,16 @@ async function comecar() {
 function redesenhar() { if (['hoje', 'agenda', 'mais'].includes(estado.tela)) irPara(estado.tela); else if (estado.tela.startsWith('evento:')) telaEvento(estado.tela.slice(7)); }
 
 document.querySelectorAll('#menu button').forEach(b => b.onclick = () => irPara(b.dataset.tela));
+// 5: esqueleto da tela enquanto os dados chegam da nuvem (em vez de tela vazia)
+function esqueleto() {
+  const k = '<div class="kpi esq"><i class="e1"></i><i class="e2"></i><i class="e3"></i></div>';
+  const l = '<div class="esq-linha"><i class="eq"></i><div><i class="e1"></i><i class="e3"></i></div></div>';
+  return `<div class="kpis" aria-hidden="true">${k.repeat(4)}</div><div class="cartao esq" aria-hidden="true"><i class="e2" style="width:45%"></i>${l.repeat(3)}</div><div class="cartao esq" aria-hidden="true"><i class="e2" style="width:40%"></i>${l.repeat(2)}</div><span class="oculto" role="status">Carregando os eventos…</span>`;
+}
 function irPara(t) {
   estado.tela = t;
   document.querySelectorAll('#menu button').forEach(b => b.classList.toggle('ativo', b.dataset.tela === t));
+  if (!estado.carregou && ['hoje', 'agenda', 'mais', 'receber'].includes(t)) { mostrar(esqueleto(), t === 'agenda' ? 'Agenda' : t === 'hoje' ? dataLonga() : 'Mais', null, 'carregando…'); return; }
   ({ hoje: telaHoje, agenda: telaAgenda, lancar: telaLancar, mais: telaMais, reserva: telaReserva, receber: telaMais, conta: telaMais }[t] || telaHoje)();
 }
 
@@ -128,6 +135,8 @@ const foneDe = (ev) => { let d = String(ev.pessoal?.telefone || '').replace(/\D/
 function abrirWhats(ev, texto) { location.href = `https://wa.me/${foneDe(ev)}?text=${encodeURIComponent(texto)}`; }
 const kpi = (r, v, s, k = '') => `<div class="kpi ${k}"><span>${r}</span><b>${v}</b><small>${esc(s)}</small></div>`;
 
+function dataLonga() { const s = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }); return s.charAt(0).toUpperCase() + s.slice(1); }
+function resumoDia(nSemana, nAtraso) { return [nSemana ? `${nSemana} ${nSemana === 1 ? 'evento' : 'eventos'} nesta semana` : 'semana sem eventos', nAtraso ? `${nAtraso} ${nAtraso === 1 ? 'saldo atrasado' : 'saldos atrasados'}` : 'nada atrasado'].join(' · ').replace(/^./, c => c.toUpperCase()); }
 function telaHoje() {
   const h = hojeISO(), f7 = somaDias(h, 6), f30 = somaDias(h, 30);
   const semana = estado.eventos.filter(e => confirmado(e) && e.data >= h && e.data <= f7);
@@ -138,11 +147,10 @@ function telaHoje() {
   const soma = (l) => l.reduce((s, e) => s + saldoDe(e), 0);
   const linhaDeve = (ev) => { const v = vencDe(ev), at = v && v < h; return `<div class="deslize" data-deve="${esc(ev.id)}"><div class="acoes"><button class="pg" data-acao="pagar">Registrar<br>pagamento</button><button class="zp" data-acao="zap">WhatsApp</button></div><div class="frente"><button class="ev" data-ev="${esc(ev.id)}"><div class="info"><div class="nome">${esc(ev.pessoal.cliente || 'Cliente')}</div><div class="sub">${at ? 'venceu ' : 'vence '}${br(v).slice(0, 5)}</div></div>${at ? '<span class="selo deve">atrasado</span>' : ''}<b style="font-size:14px;${at ? 'color:var(--verm)' : ''}">${brl(saldoDe(ev))}</b></button></div></div>`; };
   const d = new Date(); const sub = d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
-  const hr = d.getHours(); const nome = prim(estado.empresa?.nomeUsuario || (estado.usuario?.email || '').split('@')[0]);
   mostrar(`<div class="kpis">${kpi('Esta semana', `${semana.length} ${semana.length === 1 ? 'evento' : 'eventos'}`, semana.map(e => SEMANA[new Date(e.data + 'T12:00:00').getDay()]).join(', ') || 'semana livre', 'dest')}${kpi('A receber 30 dias', brl(soma(r30)), `${r30.length} ${r30.length === 1 ? 'evento' : 'eventos'}`)}${kpi('Atrasados', brl(soma(atr)), `${atr.length} ${atr.length === 1 ? 'evento' : 'eventos'}`, atr.length ? 'mal' : '')}${kpi('Orçamentos', String(orc.length), orc.length ? 'aguardando resposta' : 'nenhum aberto')}</div>
-    <div class="cartao"><h2>Quem ainda deve</h2>${devem.length ? `<div class="lista">${devem.slice(0, 6).map(linhaDeve).join('')}</div><div class="dica">Arraste um nome para a esquerda para cobrar ou registrar pagamento</div>` : '<div class="sub">Ninguém devendo. 🎉</div>'}</div>
+    <div class="cartao"><h2>Quem ainda deve</h2>${devem.length ? `<div class="lista">${devem.slice(0, 6).map(linhaDeve).join('')}</div><div class="dica">Arraste um nome para a esquerda para cobrar ou registrar pagamento</div>` : '<div class="sub">Ninguém devendo.</div>'}</div>
     <div class="cartao"><h2>Próximos eventos</h2><div class="lista">${prox.map(e => cartaoEvento(e)).join('') || '<div class="sub">Nenhum evento a partir de hoje.</div>'}</div></div>`,
-    `${hr < 12 ? 'Bom dia' : hr < 18 ? 'Boa tarde' : 'Boa noite'}${nome ? ', ' + nome.charAt(0).toUpperCase() + nome.slice(1) : ''}`, null, sub.charAt(0).toUpperCase() + sub.slice(1));
+    dataLonga(), null, resumoDia(semana.length, atr.length));
   ligarCartoes(); ligarDeslize();
 }
 function ligarDeslize() {
