@@ -101,6 +101,7 @@ summary{list-style:none;display:flex;align-items:center;justify-content:space-be
 summary::-webkit-details-marker{display:none}
 summary::after{content:'';flex:0 0 12px;height:12px;border-right:2.5px solid var(--verde);border-bottom:2.5px solid var(--verde);transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s}
 details[open] summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
+#maisPerguntas{margin-top:0}#maisPerguntas[hidden]{display:none}#verMais{align-self:flex-start;margin-top:4px}
 details p{margin:0;padding:0 18px 18px;font-size:15px;line-height:1.6;color:#33463e}
 
 /* onde fica */
@@ -259,15 +260,18 @@ body{padding-bottom:84px}
       <h2>Perguntas frequentes</h2>
       <div class="perguntas">
         <details><summary>Como eu garanto a minha data?</summary><p>A data fica garantida com o pagamento do sinal. O restante é pago até as 12h do dia útil anterior ao evento.</p></details>
-        <details><summary>Posso entrar antes para decorar?</summary><p>Sim. O espaço fica liberado 3 horas antes do início do seu evento para montagem e decoração. Precisa de mais tempo? Combine com a gente: a hora extra de montagem custa R$ 50.</p></details>
-        <details><summary>O que não pode na decoração?</summary><p>Fita dupla face, cola quente e pregos nas paredes e objetos; nada preso em colunas, paredes ou forro de gesso; fogos e chuva de prata.</p></details>
         <details><summary>Pode usar a piscina?</summary><p>Pode, ela já está incluída no aluguel. A única regra: criança só na piscina acompanhada de um adulto.</p></details>
-        <details><summary>Tem brinquedos para as crianças?</summary><p>Temos pula-pula e piscina de bolinhas, alugados à parte. Dá para incluir direto no seu orçamento pelo site.</p></details>
+        <details><summary>Posso entrar antes para decorar?</summary><p>Sim. O espaço fica liberado 3 horas antes do início do seu evento para montagem e decoração. Precisa de mais tempo? Combine com a gente: a hora extra de montagem custa R$ 50.</p></details>
         <details><summary>Posso levar bebida?</summary><p>Sim, as bebidas são trazidas por vocês. É proibido servir bebida alcoólica a menores de 18 anos.</p></details>
-        <details><summary>Até que horas pode ter som?</summary><p>Até o fim do horário contratado, com volume que não incomode a vizinhança.</p></details>
-        <details><summary>E se a festa passar do horário?</summary><p>Dá para estender, combinando antes: cada hora a mais custa R$ 100.</p></details>
-        <details><summary>E se eu precisar desistir ou mudar a data?</summary><p>Para mudar a data, avise com pelo menos 30 dias de antecedência e negociamos uma nova data, conforme a agenda. Em caso de desistência, o sinal não é devolvido.</p></details>
-        <details><summary>Posso visitar o espaço antes?</summary><p>Pode, sim. Chame no WhatsApp e combinamos um horário.</p></details>
+        <details><summary>E se eu precisar mudar a data?</summary><p>Para mudar a data, avise com pelo menos 30 dias de antecedência e negociamos uma nova data, conforme a agenda. Em caso de desistência, o sinal não é devolvido.</p></details>
+        <div id="maisPerguntas" class="perguntas" hidden>
+          <details><summary>O que não pode na decoração?</summary><p>Fita dupla face, cola quente e pregos nas paredes e objetos; nada preso em colunas, paredes ou forro de gesso; fogos e chuva de prata.</p></details>
+          <details><summary>Tem brinquedos para as crianças?</summary><p>Temos pula-pula e piscina de bolinhas, alugados à parte. Dá para incluir direto no seu orçamento pelo site.</p></details>
+          <details><summary>Até que horas pode ter som?</summary><p>Até o fim do horário contratado, com volume que não incomode a vizinhança.</p></details>
+          <details><summary>E se a festa passar do horário?</summary><p>Dá para estender, combinando antes: cada hora a mais custa R$ 100.</p></details>
+          <details><summary>Posso visitar o espaço antes?</summary><p>Pode, sim. Chame no WhatsApp e combinamos um horário.</p></details>
+        </div>
+        <button type="button" class="botao claro" id="verMais" aria-expanded="false" aria-controls="maisPerguntas">Ver mais 5 perguntas</button>
       </div>
     </div>
   </section>
@@ -314,6 +318,8 @@ body{padding-bottom:84px}
     document.getElementById('aPartir').textContent='R$ '+Math.round(min).toLocaleString('pt-BR');
     document.getElementById('notaPrecos').textContent='Mínimo de '+cfg.duracaoMinima+' horas, entre '+P.hh(cfg.limiteInicio)+' e '+P.hh(cfg.limiteFim)+'. Você ainda tem 3 horas antes do início para montar e decorar, sem custo.';
   }).catch(function(){});
+  var vm=document.getElementById('verMais'), mp=document.getElementById('maisPerguntas');
+  vm.addEventListener('click',function(){var abrir=mp.hidden; mp.hidden=!abrir; vm.setAttribute('aria-expanded',abrir); vm.textContent=abrir?'Mostrar menos':'Ver mais '+mp.querySelectorAll('details').length+' perguntas';});
   // Botão fixo no celular aparece depois que a capa sai da tela.
   var fixo=document.getElementById('fixo'), capa=document.querySelector('.capa');
   if('IntersectionObserver' in window) new IntersectionObserver(function(e){fixo.classList.toggle('mostrar',!e[0].isIntersecting);}).observe(capa);
