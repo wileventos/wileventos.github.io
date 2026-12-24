@@ -525,7 +525,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #2b6c
   });
 
   // ---------- copiar o link da agenda para mandar ao cliente ----------
-  var TEXTO_AGENDA='📅 Confira as datas disponíveis do WIL EVENTOS, monte seu horário e solicite seu orçamento:\nhttps://wileventos.github.io';
+  var TEXTO_AGENDA='📅 Confira as datas disponíveis do WIL EVENTOS, monte seu horário e solicite seu orçamento:\nhttps://wileventos.com.br';
   $('btnCopiarAgenda').addEventListener('click',function(){
     var b=$('btnCopiarAgenda');
     function feito(ok){b.textContent=ok?'✓ Copiado':'Não copiou';setTimeout(function(){b.textContent='Copiar link';},2500);}
@@ -539,7 +539,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #2b6c
 })();
 </script>
 <script type="module">
-// Usa a mesma sessão e a mesma frase-chave do app (wileventos.github.io/app): nada de login aqui.
+// Usa a mesma sessão e a mesma frase-chave do app (wileventos.com.br/app): nada de login aqui.
 try{
   const { firebaseConfig } = await import('../app/config.js');
   const { lerChave, cifrar } = await import('../app/cripto.js');
