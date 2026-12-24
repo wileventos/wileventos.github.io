@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agenda WIL EVENTOS — datas disponíveis</title>
+<meta name="description" content="Consulte as datas disponíveis do espaço WIL EVENTOS em Teresina-PI, monte seu horário e solicite seu orçamento pelo WhatsApp.">
+<meta property="og:title" content="Agenda WIL EVENTOS">
+<meta property="og:description" content="Veja as datas disponíveis, monte seu horário e solicite seu orçamento pelo WhatsApp.">
+<meta property="og:image" content="https://wileventos.com.br/logo.png">
+<meta property="og:url" content="https://wileventos.com.br/agenda/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FFF8E5">
+<link rel="icon" href="../logo.png">
+<link rel="stylesheet" href="../fontes/fontes.css">
+<style>
+:root{--verde:#005335;--verde-esc:#003a25;--texto:#13261f;--suave:#4d6158;--fundo:#FFF8E5;--linha:#e2cf98;--amarelo:#FCD800}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--fundo);color:var(--texto);font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-text-size-adjust:100%}
+.pagina{max-width:480px;margin:0 auto;padding:22px 16px 32px;display:flex;flex-direction:column;gap:18px}
+.topo{display:flex;align-items:center;gap:12px}
+.topo img{width:56px;height:56px;object-fit:contain;border-radius:14px;background:#fff;padding:4px}
+.marca{font-size:20px;font-weight:800;letter-spacing:.5px;color:#0f3d30}
+.local{font-size:13px;color:var(--suave)}
+h1{margin:0;font-size:26px;line-height:1.15;font-weight:800;color:var(--verde-esc)}
+.sub{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--suave)}
+.tela{display:flex;flex-direction:column;gap:16px}
+.cartao{display:flex;flex-direction:column;gap:14px;padding:16px 14px 18px;background:#fff;border-radius:20px;box-shadow:0 1px 2px rgba(16,40,32,.06),0 8px 24px rgba(16,40,32,.06)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.seta{width:44px;height:44px;border-radius:12px;border:1.5px solid #dbe5e0;background:#f7faf8;color:#0f3d30;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.seta:disabled{opacity:.35;cursor:default}
+.mes{text-align:center}.mes b{display:block;font-size:18px;font-weight:800;color:var(--verde-esc)}.mes span{font-size:12px;font-weight:600;color:#2f6b55}
+.grade{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.semana{text-align:center;font-size:12px;font-weight:700;color:#5b6e66}
+.dia{width:100%;height:44px;border-radius:12px;padding:0;display:flex;align-items:center;justify-content:center;font:700 15px 'Plus Jakarta Sans',system-ui,sans-serif;border:1.5px solid transparent;-webkit-tap-highlight-color:transparent}
+.dia.livre{background:#fff;color:#0f3d30;border-color:#9cc3b2;cursor:pointer}
+.dia.reservado{background:#3b4744;color:#cfd7d4;border-color:#3b4744;text-decoration:line-through;cursor:not-allowed}
+.dia.passado{background:transparent;color:#8d9b96;cursor:default}
+.dia.hoje{box-shadow:0 0 0 2px var(--verde)}
+.dia:focus-visible,.botao:focus-visible,.seta:focus-visible,.voltar:focus-visible,.passo:focus-visible,.atalho:focus-visible{outline:3px solid #2b6cb0;outline-offset:2px}
+.legenda{display:flex;flex-wrap:wrap;gap:8px 14px;padding-top:4px;font-size:12px;font-weight:600;color:#33463e}
+.legenda div{display:flex;align-items:center;gap:6px}.legenda i{width:16px;height:16px;border-radius:5px;display:inline-block}
+.aviso{display:flex;gap:10px;padding:12px 14px;border-radius:14px;background:#e6f0eb;font-size:13px;line-height:1.45;color:#23392f}
+.rodape{text-align:center;font-size:12px;color:#5b6e66}
+.voltar{align-self:flex-start;display:flex;align-items:center;gap:6px;height:44px;padding:0 12px 0 6px;border:none;background:transparent;font:700 14px 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--verde);cursor:pointer}
+.pilula{align-self:flex-start;padding:8px 12px;border-radius:10px;background:var(--verde);color:#fff;font-size:14px;font-weight:700}
+.atalhos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.atalho{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:76px;padding:8px 4px;border-radius:14px;cursor:pointer;font-family:inherit;color:var(--texto);background:#fff;border:1.5px solid var(--linha)}
+.atalho[aria-pressed="true"]{background:#eef7f2;border:2px solid var(--verde)}
+.atalho b{font-size:14px}.atalho span{font-size:12px;color:var(--suave)}.atalho strong{font-size:13px;color:#0f3d30}
+.linha-passo{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0}
+.linha-passo+.linha-passo{border-top:1px solid #edf2ef}
+.linha-passo .rotulo{display:flex;flex-direction:column;gap:2px;min-width:0}
+.linha-passo .rotulo b{font-size:14px}.linha-passo .rotulo span{font-size:12px;color:var(--suave)}
+.controle{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.passo{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--linha);background:#f7faf8;color:#0f3d30;font:800 20px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;padding:0}
+.passo:disabled{opacity:.35;cursor:default}
+.controle output{min-width:54px;text-align:center;font-size:17px;font-weight:800}
+.adic{display:flex;align-items:center;gap:10px;min-height:56px;border-top:1px solid #f6ecd2}.adic:first-of-type{border-top:0}.adic .n{flex:1;min-width:0}.adic .n b{display:block;font-size:15px}.adic .n span{font-size:13px;color:var(--suave)}.adic .q{display:flex;align-items:center;gap:6px}.adic .q button{width:36px;height:36px;border-radius:10px;border:1px solid var(--linha);background:#fff;font-size:18px;color:var(--texto)}.adic .q output{min-width:22px;text-align:center;font-weight:700}.codigo{font-size:34px;font-weight:800;letter-spacing:.06em;color:var(--verde);background:var(--amarelo);border-radius:14px;padding:12px}
+.total{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:16px;background:var(--verde-esc);color:#fff}
+.total small{font-size:12px;line-height:1.45;color:#b9d3c7}
+.total .regra{margin-top:6px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.1);font-size:12px;font-weight:700}
+details.explica{font-size:13px;color:#33463e;background:#fff;border-radius:14px;padding:10px 14px}
+details.explica summary{cursor:pointer;font-weight:700;min-height:28px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+.form .inteiro{grid-column:span 2}
+label{display:block;margin:0 0 6px;font-size:13px;font-weight:600;color:#33463e}
+.campo{width:100%;height:48px;padding:0 14px;border:1.5px solid var(--linha);border-radius:12px;background:#fff;font:500 16px 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--texto);outline:none;-webkit-appearance:none;appearance:none}
+.campo:focus{border-color:var(--verde);box-shadow:0 0 0 3px rgba(15,90,70,.15)}
+textarea.campo{height:88px;padding:12px 14px;resize:none}
+.campo.erro{border-color:#c0392b;background:#fff8f7}
+.msg{margin:5px 0 0;font-size:12px;font-weight:600;color:#a12a1c}
+.resumo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:14px;background:#eef7f2;border:1.5px solid #9cc3b2}
+.resumo b{display:block;font-size:14px;color:var(--verde-esc)}.resumo span{font-size:13px;color:#33463e}
+.resumo-erro{padding:10px 12px;border-radius:12px;background:#fde8e6;color:#8a1c12;font-size:13px;font-weight:600;line-height:1.4}
+.botao{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border:none;border-radius:14px;background:var(--verde);color:#fff;font:800 16px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;text-decoration:none;padding:0 18px}
+.botao.claro{background:#fff;color:var(--verde);border:1.5px solid var(--verde);min-height:46px;font-size:14px}
+.nota{text-align:center;font-size:12px;line-height:1.45;color:#5b6e66}
+.indisponivel{display:flex;flex-direction:column;gap:12px;align-items:stretch;text-align:center;padding:24px 18px;background:#fff;border-radius:20px}
+.indisponivel b{font-size:17px;color:var(--verde-esc)}
+.regras{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:14px;background:#fff;border:1.5px solid var(--linha)}
+.regras b{font-size:14px;color:var(--verde-esc)}
+.regras ul{margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.45;color:#33463e}
+.empresa{max-width:480px;margin:0 auto;padding:16px 16px 28px;border-top:1px solid var(--linha);text-align:center;font-size:12px;line-height:1.6;color:#5b6e66}
+.empresa a{color:var(--verde);font-weight:700}
+.oculto{display:none!important}
+</style>
+</head>
+<body>
+<main class="pagina">
+  <a class="topo" href="../" style="text-decoration:none;color:inherit" aria-label="WIL EVENTOS — página inicial">
+    <img src="../logo.png" alt="">
+    <div><div class="marca">WIL EVENTOS</div><div class="local">Espaço para eventos · Teresina-PI</div></div>
+  </a>
+
+  <!-- 1. CALENDÁRIO -->
+  <section id="telaCalendario" class="tela">
+    <div>
+      <h1>Escolha a data do seu evento</h1>
+      <p class="sub">Toque numa data livre, monte seu horário e veja o valor na hora. Sem cadastro.</p>
+    </div>
+    <div id="carregando" class="indisponivel"><b>Carregando a agenda…</b></div>
+    <div id="indisponivel" class="indisponivel oculto">
+      <b>Agenda em atualização</b>
+      <div class="sub" style="margin:0">Fale com a gente pelo WhatsApp para consultar as datas disponíveis.</div>
+      <a class="botao" id="linkWhatsSimples" href="#" target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+    </div>
+    <div id="calendario" class="cartao oculto">
+      <div class="nav">
+        <button type="button" class="seta" id="btnAnterior" aria-label="Mês anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <div class="mes"><b id="tituloMes"></b><span id="livresMes"></span></div>
+        <button type="button" class="seta" id="btnProximo" aria-label="Próximo mês"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+      <div class="grade" aria-hidden="true"><div class="semana">D</div><div class="semana">S</div><div class="semana">T</div><div class="semana">Q</div><div class="semana">Q</div><div class="semana">S</div><div class="semana">S</div></div>
+      <div class="grade" id="dias"></div>
+      <div class="legenda">
+        <div><i style="background:#fff;border:1.5px solid #9cc3b2"></i>Livre</div>
+        <div><i style="background:#3b4744"></i>Reservado</div>
+      </div>
+    </div>
+    <div class="rodape" id="atualizado"></div>
+  </section>
+
+  <!-- 2. MONTE SEU HORÁRIO -->
+  <section id="telaHorario" class="tela oculto">
+    <button type="button" class="voltar" data-ir="telaCalendario"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Voltar ao calendário</button>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <h1 style="font-size:24px">Monte seu horário</h1>
+      <div class="pilula" data-data-longa></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <span style="font-size:13px;font-weight:700;color:#33463e">Horários mais pedidos</span>
+      <div class="atalhos" id="atalhos"></div>
+    </div>
+    <div class="cartao" style="padding:6px 14px;gap:0">
+      <div class="linha-passo">
+        <div class="rotulo"><b>Início</b><span id="subInicio"></span></div>
+        <div class="controle"><button type="button" class="passo" id="iniMenos" aria-label="Início uma hora mais cedo">–</button><output id="iniTxt" aria-live="polite"></output><button type="button" class="passo" id="iniMais" aria-label="Início uma hora mais tarde">+</button></div>
+      </div>
+      <div class="linha-passo">
+        <div class="rotulo"><b>Término</b><span id="subFim"></span></div>
+        <div class="controle"><button type="button" class="passo" id="fimMenos" aria-label="Término uma hora mais cedo">–</button><output id="fimTxt" aria-live="polite"></output><button type="button" class="passo" id="fimMais" aria-label="Término uma hora mais tarde">+</button></div>
+      </div>
+      <div style="font-size:12px;line-height:1.5;color:var(--suave);padding:2px 0 8px" id="limitesTxt"></div>
+    </div>
+    <div class="cartao oculto" id="cartaoAdicionais" style="padding:6px 14px;gap:0">
+      <div style="padding:10px 0 4px"><b>Adicionais</b><div style="font-size:13px;color:var(--suave)">Opcional: some ao seu orçamento</div></div>
+      <div id="listaAdicionais"></div>
+    </div>
+    <div class="total" aria-live="polite">
+      <small>Seu horário</small>
+      <div style="font-size:20px;font-weight:800"><span id="horarioTxt"></span> <span style="font-size:14px;font-weight:600;color:#b9d3c7" id="duracaoTxt"></span></div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:6px"><small style="font-size:13px" id="rotuloTotal">Total estimado</small><span style="font-size:24px;font-weight:800" id="totalTxt"></span></div>
+      <small id="contaTxt"></small>
+      <div class="regra oculto" id="regraTxt"></div>
+    </div>
+    <details class="explica"><summary>Como o valor é calculado</summary><div style="line-height:1.6;padding-top:6px" id="explicaTxt"></div></details>
+    <button type="button" class="botao" id="btnContinuar">Continuar</button>
+    <div class="aviso">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#005335" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:1px"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+      <div><b>Montagem incluída:</b> espaço liberado 3h antes do início (<span id="montagemTxt"></span>). Precisa de mais tempo ou de montar na noite anterior? Fale com a gente: dependendo da agenda, liberamos.</div>
+    </div>
+    <div class="nota">Valor estimado. A confirmação vem no orçamento.</div>
+  </section>
+
+  <!-- 3. DADOS -->
+  <section id="telaForm" class="oculto">
+    <form id="form" novalidate class="tela">
+      <button type="button" class="voltar" data-ir="telaHorario"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Voltar ao horário</button>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <h1 style="font-size:24px">Seus dados</h1>
+        <div class="pilula" data-data-longa></div>
+      </div>
+      <div class="resumo">
+        <div style="min-width:0"><b id="resumoNome"></b><span id="resumoHorario"></span></div>
+        <button type="button" class="botao claro" data-ir="telaHorario" style="min-height:44px;padding:0 12px;flex:0 0 auto">Alterar</button>
+      </div>
+      <p class="sub" style="margin:0">Para o orçamento, só pedimos seu nome e WhatsApp. CPF e endereço ficam para o contrato, se você decidir fechar.</p>
+      <div class="form">
+        <div class="inteiro"><label for="nome">Nome e sobrenome *</label><input id="nome" class="campo" type="text" autocomplete="name" maxlength="80"><p class="msg oculto"></p></div>
+        <div class="inteiro"><label for="telefone">WhatsApp *</label><input id="telefone" class="campo" type="tel" inputmode="numeric" autocomplete="tel" maxlength="15" placeholder="(86) 90000-0000"><p class="msg oculto"></p></div>
+        <div class="inteiro"><label for="tipo">Tipo de evento *</label><input id="tipo" class="campo" type="text" maxlength="60" placeholder="Aniversário, casamento, confraternização…"><p class="msg oculto"></p></div>
+        <div class="inteiro"><label for="obs">Observações</label><textarea id="obs" class="campo" maxlength="300" placeholder="Algo que devemos saber?"></textarea></div>
+      </div>
+      <div class="regras">
+        <b>Como funciona a reserva</b>
+        <ul>
+          <li>A data só fica garantida após o pagamento do sinal.</li>
+          <li>O restante é pago até as 12h do dia útil anterior ao evento.</li>
+          <li>Em caso de desistência, o sinal não é devolvido.</li>
+          <li>Precisa mudar a data? Avise com 30 dias de antecedência e negociamos uma nova data, conforme a agenda.</li>
+        </ul>
+      </div>
+      <div id="resumoErro" class="resumo-erro oculto" role="alert"></div>
+      <button type="submit" class="botao"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Gerar meu orçamento</button>
+      <div class="nota">Seu nome e WhatsApp vão protegidos e só a equipe do WIL EVENTOS vê. <a href="../privacidade/" style="color:var(--verde);font-weight:700">Política de privacidade</a></div>
+    </form>
+  </section>
+
+  <!-- 4. ENVIADO -->
+  <section id="telaEnviado" class="tela oculto" style="text-align:center">
+    <h1 style="font-size:22px">Orçamento gerado!</h1>
+    <div id="caixaCodigo" class="oculto"><p class="sub" style="margin:0 0 8px">Número do seu orçamento</p><div class="codigo" id="codigoTxt"></div><p class="sub" style="margin:8px 0 0">Guarde este número: com ele a Wil encontra tudo o que você montou.</p></div>
+    <button type="button" class="botao claro" id="btnPdf">Baixar meu orçamento em PDF</button>
+    <p class="sub" style="margin:0">Último passo: toque no botão abaixo para mandar o orçamento para a Wil no WhatsApp e depois em <b>enviar</b>.</p>
+    <a class="botao" id="linkWhats" href="#" target="_blank" rel="noopener">Mandar para a Wil no WhatsApp</a>
+    <button type="button" class="botao claro" id="btnNova">Ver o calendário de novo</button>
+  </section>
+</main>
+<footer class="empresa">WIL EVENTOS · CNPJ 50.135.850/0001-75<br>Espaço para eventos · Teresina-PI<br><a href="../privacidade/">Política de privacidade</a></footer>
+
+<script src="../precos.js"></script>
+<script src="../campos.js"></script>
+<script src="../cripto-publica.js"></script>
+<script src="../vendor/jspdf.umd.min.js" defer></script>
+<script>
+(function(){
+  'use strict';
+  var WHATS = '556192488447'; // conta registrada no formato antigo (sem o nono dígito)
+  var MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  var SEMANA=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+  var CAMPOS=['nome','telefone','tipo','obs'], OPCIONAIS=['cpf','endereco','numero','cep','bairro'];
+  var P=window.WilPrecos, C=window.WilCampos;
+  var cfg=P.normalizar(null), reservados={}, mesOffset=0, dataEscolhida='', ini=9, fim=19, tentou=false, chaveSite=null, qtd={}, ultimo=null;
+  var NUVEM={projeto:'wil-eventos',chave:'AIzaSyB8XrRPAdCFMSlKkxDQNfeXkkFGY5QXD-g'};
+  var $=function(id){return document.getElementById(id);};
+  function pad(n){return String(n).padStart(2,'0');}
+  function iso(y,m,d){return y+'-'+pad(m+1)+'-'+pad(d);}
+  function br(k){var p=String(k||'').split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:'';}
+  function hojeIso(){var h=new Date();return iso(h.getFullYear(),h.getMonth(),h.getDate());}
+  function linkWhats(t){return 'https://wa.me/'+WHATS+'?text='+encodeURIComponent(t);}
+  function mostrar(id){['telaCalendario','telaHorario','telaForm','telaEnviado'].forEach(function(t){$(t).classList.toggle('oculto',t!==id);});window.scrollTo(0,0);}
+  document.querySelectorAll('[data-ir]').forEach(function(b){b.addEventListener('click',function(){mostrar(b.getAttribute('data-ir'));});});
+  $('linkWhatsSimples').href=linkWhats('Olá! Quero consultar as datas disponíveis no WIL EVENTOS.');
+
+  // ---------- Agenda: só datas reservadas (pagas/confirmadas) + preços ----------
+  fetch('../agenda.json?t='+Date.now(),{cache:'no-store'})
+    .then(function(r){if(!r.ok)throw new Error();return r.json();})
+    .then(function(a){
+      if(!a||!a.atualizadoEm||typeof a.datas!=='object')throw new Error();
+      Object.keys(a.datas).forEach(function(k){ if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&a.datas[k]==='reservado') reservados[k]=true; });
+      cfg=P.normalizar(a.precos); ini=cfg.atalhos[0].ini; fim=cfg.atalhos[0].fim; chaveSite=(a.chaveSite&&a.chaveSite.x)?a.chaveSite:null; desenharAdicionais();
+      var d=new Date(a.atualizadoEm);
+      $('atualizado').textContent=isNaN(d)?'':'Agenda atualizada em '+pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()+' às '+pad(d.getHours())+':'+pad(d.getMinutes());
+      $('carregando').classList.add('oculto'); $('calendario').classList.remove('oculto');
+      desenhar();
+    })
+    .catch(function(){ $('carregando').classList.add('oculto'); $('indisponivel').classList.remove('oculto'); });
+
+  function desenhar(){
+    var h=new Date(), hoje=hojeIso(), ref=new Date(h.getFullYear(),h.getMonth()+mesOffset,1);
+    var y=ref.getFullYear(), m=ref.getMonth(), total=new Date(y,m+1,0).getDate(), grade=$('dias'), livres=0;
+    grade.textContent='';
+    for(var i=0;i<ref.getDay();i++){var v=document.createElement('div');v.style.height='44px';grade.appendChild(v);}
+    for(var n=1;n<=total;n++){
+      var k=iso(y,m,n), res=!!reservados[k], passado=k<hoje, b=document.createElement('button');
+      b.type='button'; b.textContent=n;
+      b.className='dia '+(passado?'passado':res?'reservado':'livre')+(k===hoje?' hoje':'');
+      b.setAttribute('aria-label',n+' de '+MESES[m].toLowerCase()+', '+(passado?'data passada':res?'reservado':'livre'));
+      if(passado||res) b.disabled=true; else { livres++; b.addEventListener('click',escolherData.bind(null,k)); }
+      grade.appendChild(b);
+    }
+    $('tituloMes').textContent=MESES[m]+' '+y;
+    $('livresMes').textContent=livres===1?'1 data livre':livres+' datas livres';
+    $('btnAnterior').disabled=mesOffset===0; $('btnProximo').disabled=mesOffset===11;
+  }
+  $('btnAnterior').addEventListener('click',function(){if(mesOffset>0){mesOffset--;desenhar();}});
+  $('btnProximo').addEventListener('click',function(){if(mesOffset<11){mesOffset++;desenhar();}});
+
+  function escolherData(k){
+    dataEscolhida=k; tentou=false;
+    var d=new Date(k+'T12:00:00'), s=SEMANA[d.getDay()];
+    var longa=s.charAt(0).toUpperCase()+s.slice(1)+', '+d.getDate()+' de '+MESES[d.getMonth()].toLowerCase()+' de '+d.getFullYear();
+    document.querySelectorAll('[data-data-longa]').forEach(function(e){e.textContent=longa;});
+    if(!cfg.atalhos.some(function(a){return a.ini===ini&&a.fim===fim;})&&(ini<cfg.limiteInicio||fim>cfg.limiteFim)){ini=cfg.atalhos[0].ini;fim=cfg.atalhos[0].fim;}
+    desenharHorario(); mostrarErros({}); mostrar('telaHorario');
+  }
+
+  // ---------- Adicionais (preços vêm do sistema) ----------
+  function somaAdicionais(){return cfg.adicionais.reduce(function(s,a){return s+(qtd[a.nome]||0)*a.valor;},0);}
+  function desenharAdicionais(){
+    var box=$('listaAdicionais'); if(!box)return; box.textContent='';
+    $('cartaoAdicionais').classList.toggle('oculto',!cfg.adicionais.length);
+    cfg.adicionais.forEach(function(a){
+      var l=document.createElement('div'); l.className='adic';
+      l.innerHTML='<div class="n"><b></b><span></span></div><div class="q"><button type="button" aria-label="Menos">–</button><output>0</output><button type="button" aria-label="Mais">+</button></div>';
+      l.querySelector('b').textContent=a.nome; l.querySelector('.n span').textContent=P.brl(a.valor)+' cada';
+      var o=l.querySelector('output'), bs=l.querySelectorAll('button');
+      var at=function(){o.textContent=qtd[a.nome]||0;bs[0].disabled=!(qtd[a.nome]>0);desenharHorario();};
+      bs[0].addEventListener('click',function(){qtd[a.nome]=Math.max(0,(qtd[a.nome]||0)-1);at();});
+      bs[1].addEventListener('click',function(){qtd[a.nome]=Math.min(10,(qtd[a.nome]||0)+1);at();});
+      box.appendChild(l); bs[0].disabled=true;
+    });
+  }
+  // ---------- Monte seu horário ----------
+  function desenharHorario(){
+    var maxIni=cfg.limiteFim-cfg.duracaoMinima, minFim=ini+cfg.duracaoMinima, c=P.calcular(cfg,ini,fim);
+    var box=$('atalhos'); box.textContent='';
+    cfg.atalhos.forEach(function(a){
+      var b=document.createElement('button'); b.type='button'; b.className='atalho';
+      b.setAttribute('aria-pressed',String(a.ini===ini&&a.fim===fim));
+      var t1=document.createElement('b'); t1.textContent=a.nome;
+      var t2=document.createElement('span'); t2.textContent=P.hh(a.ini)+'–'+P.hh(a.fim);
+      var t3=document.createElement('strong'); t3.textContent=P.brl(P.calcular(cfg,a.ini,a.fim).total);
+      b.appendChild(t1); b.appendChild(t2); b.appendChild(t3);
+      b.addEventListener('click',function(){ini=a.ini;fim=a.fim;desenharHorario();});
+      box.appendChild(b);
+    });
+    $('iniTxt').textContent=P.hh(ini); $('fimTxt').textContent=P.hh(fim);
+    $('iniMenos').disabled=ini<=cfg.limiteInicio; $('iniMais').disabled=ini>=maxIni;
+    $('fimMenos').disabled=fim<=minFim; $('fimMais').disabled=fim>=cfg.limiteFim;
+    $('subInicio').textContent=ini<=cfg.limiteInicio?'Mais cedo possível ('+P.hh(cfg.limiteInicio)+')':(ini>=maxIni?'Mais tarde possível ('+P.hh(maxIni)+')':'De '+P.hh(cfg.limiteInicio)+' a '+P.hh(maxIni));
+    $('subFim').textContent=fim<=minFim?'Mínimo de '+cfg.duracaoMinima+' horas de evento':(fim>=cfg.limiteFim?'Mais tarde possível ('+P.hh(cfg.limiteFim)+')':(fim>=24?'Termina no dia seguinte':'Até '+P.hh(cfg.limiteFim)+' do dia seguinte'));
+    $('limitesTxt').textContent='Mínimo de '+cfg.duracaoMinima+' horas · das '+P.hh(cfg.limiteInicio)+' às '+P.hh(cfg.limiteFim);
+    $('horarioTxt').textContent=P.hh(c.ini)+' às '+P.hh(c.fim); $('duracaoTxt').textContent='('+c.horas+' horas)';
+    var ad=somaAdicionais(), tot=Math.round((c.total+ad)*100)/100;
+    $('totalTxt').textContent=P.brl(tot); $('rotuloTotal').textContent=ad>0?'Total com adicionais':'Total estimado';
+    $('contaTxt').textContent='Soma das horas: '+c.conta+' = '+P.brl(c.soma)+(ad>0?' · adicionais '+P.brl(ad):'');
+    $('regraTxt').textContent=c.regra; $('regraTxt').classList.toggle('oculto',!c.regra);
+    $('explicaTxt').textContent='Cada hora tem o valor da sua faixa: '+P.descricaoFaixas(cfg)+'. O valor mínimo é '+P.brl(cfg.valorMinimo)+'. Entre '+P.hh(cfg.janelaInicio)+' e '+P.hh(cfg.janelaFim)+', o máximo é '+P.brl(cfg.tetoDiaInteiro)+' (dia inteiro).';
+    $('montagemTxt').textContent='a partir das '+P.hh(Math.max(6,ini-3));
+    $('resumoNome').textContent=P.nomeAtalho(cfg,ini,fim)||'Horário personalizado';
+    $('resumoHorario').textContent=P.hh(c.ini)+' às '+P.hh(c.fim)+' · Total '+P.brl(tot);
+  }
+  $('iniMenos').addEventListener('click',function(){ini=Math.max(cfg.limiteInicio,ini-1);desenharHorario();});
+  $('iniMais').addEventListener('click',function(){ini=Math.min(cfg.limiteFim-cfg.duracaoMinima,ini+1);fim=Math.max(fim,ini+cfg.duracaoMinima);desenharHorario();});
+  $('fimMenos').addEventListener('click',function(){fim=Math.max(ini+cfg.duracaoMinima,fim-1);desenharHorario();});
+  $('fimMais').addEventListener('click',function(){fim=Math.min(cfg.limiteFim,fim+1);desenharHorario();});
+  $('btnContinuar').addEventListener('click',function(){mostrar('telaForm');});
+  $('btnNova').addEventListener('click',function(){$('form').reset();dataEscolhida='';qtd={};desenharAdicionais();mostrar('telaCalendario');});
+
+  // ---------- Dados com travas ----------
+  CAMPOS.forEach(function(c){
+    $(c).addEventListener('input',function(){var el=$(c),novo=C.MASCARA[c](el.value);if(novo!==el.value)el.value=novo;if(tentou)mostrarErros(C.validar(ler(),OPCIONAIS));});
+  });
+  function ler(){var d={};CAMPOS.forEach(function(c){d[c]=String($(c).value||'').trim();});return d;}
+  function mostrarErros(e){
+    CAMPOS.forEach(function(c){var el=$(c),msg=el.parentNode.querySelector('.msg');el.classList.toggle('erro',!!e[c]);el.setAttribute('aria-invalid',e[c]?'true':'false');if(msg){msg.textContent=e[c]||'';msg.classList.toggle('oculto',!e[c]);}});
+    var n=Object.keys(e).length;
+    $('resumoErro').textContent=n===1?'Corrija o campo destacado para enviar.':'Corrija os '+n+' campos destacados para enviar.';
+    $('resumoErro').classList.toggle('oculto',n===0);
+  }
+  // Mesmo formato do orçamento da Wil: o sistema lê este texto ("Colar solicitação" ou pelo número).
+  function itensEscolhidos(){return cfg.adicionais.filter(function(a){return qtd[a.nome]>0;}).map(function(a){return{desc:a.nome,qtd:qtd[a.nome],valor:a.valor};});}
+  function resumoOrcamento(d,codigo){
+    var c=P.calcular(cfg,ini,fim), its=itensEscolhidos(), tot=Math.round((c.total+somaAdicionais())*100)/100;
+    var l=['*ORÇAMENTO WIL EVENTOS Nº '+codigo+'*','Data: '+br(dataEscolhida),'Início: '+P.hhmm(c.ini),'Término: '+P.hhmm(c.fim)+(c.fim>=24?' (dia seguinte)':''),
+      'Tipo de evento: '+d.tipo,'Nome: '+d.nome,'Telefone: '+d.telefone,
+      'Valor da locação: '+P.brl(c.total)];
+    its.forEach(function(i){l.push('Adicional: '+i.desc+' | '+i.qtd+' | '+P.brl(i.valor));});
+    l.push('Total: '+P.brl(tot));
+    if(d.obs) l.push('Observações: '+d.obs.replace(/\s*\n\s*/g,' ')+' (orçamento feito pelo cliente no site)'); else l.push('Observações: orçamento feito pelo cliente no site');
+    return {texto:l.join('\n'),total:tot,c:c,its:its};
+  }
+  function guardarNaNuvem(codigo,d,r){
+    if(!chaveSite||!window.WilCriptoPublica||!window.fetch) return Promise.reject(new Error('sem chave'));
+    return WilCriptoPublica.trancar({codigo:codigo,resumo:r.texto,cliente:d.nome,telefone:d.telefone},chaveSite).then(function(pacote){
+      var url='https://firestore.googleapis.com/v1/projects/'+NUVEM.projeto+'/databases/(default)/documents/empresas/wil/orcamentosSite?documentId='+codigo+'&key='+NUVEM.chave;
+      return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{codigo:{stringValue:codigo},data:{stringValue:dataEscolhida},total:{doubleValue:r.total},criadoEm:{stringValue:new Date().toISOString()},pacote:{stringValue:pacote},v:{integerValue:'1'}}})});
+    }).then(function(res){if(!res.ok)throw new Error('nuvem '+res.status);return true;});
+  }
+  $('form').addEventListener('submit',function(ev){
+    ev.preventDefault(); tentou=true;
+    var d=ler(), e=C.validar(d,OPCIONAIS); mostrarErros(e);
+    if(Object.keys(e).length){var p=$(Object.keys(e)[0]);if(p)p.focus();return;}
+    var codigo=WilCriptoPublica.novoCodigo(), r=resumoOrcamento(d,codigo); ultimo={codigo:codigo,d:d,r:r,data:dataEscolhida};
+    var curta='Olá! Fiz o orçamento *'+codigo+'* no site do WIL EVENTOS.\nData: '+br(dataEscolhida)+' · '+P.hh(r.c.ini)+' às '+P.hh(r.c.fim)+'\nTotal: '+P.brl(r.total)+'\nQuero fechar!';
+    var botao=this.querySelector('button[type=submit]'); botao.disabled=true;
+    guardarNaNuvem(codigo,d,r).then(function(){return curta;},function(){return 'Olá! Quero fechar este orçamento:\n\n'+r.texto;}).then(function(txt){
+      botao.disabled=false; $('codigoTxt').textContent=codigo; $('caixaCodigo').classList.remove('oculto');
+      var url=linkWhats(txt); $('linkWhats').href=url; mostrar('telaEnviado');
+    });
+  });
+  // PDF simples para o cliente guardar
+  $('btnPdf').addEventListener('click',function(){
+    if(!ultimo||!window.jspdf)return; var J=window.jspdf.jsPDF, doc=new J({unit:'mm',format:'a4'}), r=ultimo.r, y=20;
+    doc.setFillColor(0,83,53); doc.rect(0,0,210,28,'F'); doc.setTextColor(255,255,255); doc.setFont('helvetica','bold'); doc.setFontSize(18); doc.text('WIL EVENTOS',14,17);
+    doc.setFontSize(11); doc.text('Orçamento nº '+ultimo.codigo,196,17,{align:'right'}); doc.setTextColor(19,38,31); y=42;
+    var linha=function(a,b,neg){doc.setFont('helvetica',neg?'bold':'normal');doc.setFontSize(11);doc.text(a,14,y);if(b)doc.text(b,196,y,{align:'right'});y+=8;};
+    linha('Cliente: '+ultimo.d.nome); linha('Data do evento: '+br(ultimo.data)+' · '+P.hh(r.c.ini)+' às '+P.hh(r.c.fim)+' ('+r.c.horas+' horas)'); linha('Tipo de evento: '+ultimo.d.tipo); y+=4;
+    doc.setDrawColor(226,207,152); doc.line(14,y-4,196,y-4);
+    linha('Locação do espaço',P.brl(r.c.total)); r.its.forEach(function(i){linha(i.desc+' ('+i.qtd+' × '+P.brl(i.valor)+')',P.brl(i.qtd*i.valor));});
+    doc.line(14,y-4,196,y-4); linha('Total',P.brl(r.total),true); linha('Sinal para reservar a data (50%)',P.brl(Math.round(r.total*50)/100)); y+=6;
+    doc.setFontSize(10); doc.setFont('helvetica','normal'); doc.setTextColor(77,97,88);
+    ['A data só fica garantida após o pagamento do sinal.','Valores sujeitos à confirmação da WIL EVENTOS. Orçamento válido por 7 dias.','Espaço liberado 3 horas antes do início para montagem.','Fale com a gente pelo WhatsApp informando o número deste orçamento.'].forEach(function(t){doc.text(t,14,y);y+=6;});
+    doc.save('Orcamento '+ultimo.codigo+' - WIL EVENTOS.pdf');
+  });
+})();
+</script>
+</body>
+</html>
