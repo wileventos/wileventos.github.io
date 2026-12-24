@@ -1,329 +1,363 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Agenda WIL EVENTOS — datas disponíveis</title>
-<meta name="description" content="Consulte as datas disponíveis do espaço WIL EVENTOS em Teresina-PI, monte seu horário e solicite seu orçamento pelo WhatsApp.">
-<meta property="og:title" content="Agenda WIL EVENTOS">
-<meta property="og:description" content="Veja as datas disponíveis, monte seu horário e solicite seu orçamento pelo WhatsApp.">
-<meta property="og:image" content="https://wileventos.github.io/logo.png">
-<meta property="og:url" content="https://wileventos.github.io/">
+<title>WIL EVENTOS — Espaço para festas e eventos em Teresina-PI</title>
+<meta name="description" content="Espaço para festas e eventos particulares no Satélite, Teresina-PI. Salão coberto para até 300 convidados, piscina e churrasqueira. Veja as datas livres e monte seu orçamento na hora, sem cadastro.">
+<meta property="og:title" content="WIL EVENTOS — Espaço para eventos em Teresina">
+<meta property="og:description" content="Até 300 convidados, dois ambientes. Veja as datas livres e monte seu orçamento na hora.">
+<meta property="og:image" content="https://wileventos.com.br/fotos/piscina.jpg">
+<meta property="og:url" content="https://wileventos.com.br/">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0f5a46">
+<meta name="theme-color" content="#005335">
 <link rel="icon" href="logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://wileventos.com.br/">
+<link rel="stylesheet" href="fontes/fontes.css">
 <style>
-:root{--verde:#0f5a46;--verde-esc:#0f2a21;--texto:#13261f;--suave:#4d6158;--fundo:#f3f6f4;--linha:#cbd8d1}
+:root{--verde:#005335;--verde-esc:#003a25;--texto:#13261f;--suave:#4d6158;--fundo:#FFF8E5;--creme:#FFEEC3;--linha:#e2cf98;--amarelo:#FCD800;--branco:#fff}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 html,body{margin:0;background:var(--fundo);color:var(--texto);font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-text-size-adjust:100%}
-.pagina{max-width:480px;margin:0 auto;padding:22px 16px 32px;display:flex;flex-direction:column;gap:18px}
-.topo{display:flex;align-items:center;gap:12px}
-.topo img{width:56px;height:56px;object-fit:contain;border-radius:14px;background:#fff;padding:4px}
-.marca{font-size:20px;font-weight:800;letter-spacing:.5px;color:#0f3d30}
-.local{font-size:13px;color:var(--suave)}
-h1{margin:0;font-size:26px;line-height:1.15;font-weight:800;color:var(--verde-esc)}
-.sub{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--suave)}
-.tela{display:flex;flex-direction:column;gap:16px}
-.cartao{display:flex;flex-direction:column;gap:14px;padding:16px 14px 18px;background:#fff;border-radius:20px;box-shadow:0 1px 2px rgba(16,40,32,.06),0 8px 24px rgba(16,40,32,.06)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.seta{width:44px;height:44px;border-radius:12px;border:1.5px solid #dbe5e0;background:#f7faf8;color:#0f3d30;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
-.seta:disabled{opacity:.35;cursor:default}
-.mes{text-align:center}.mes b{display:block;font-size:18px;font-weight:800;color:var(--verde-esc)}.mes span{font-size:12px;font-weight:600;color:#2f6b55}
-.grade{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.semana{text-align:center;font-size:12px;font-weight:700;color:#5b6e66}
-.dia{width:100%;height:44px;border-radius:12px;padding:0;display:flex;align-items:center;justify-content:center;font:700 15px 'Plus Jakarta Sans',system-ui,sans-serif;border:1.5px solid transparent;-webkit-tap-highlight-color:transparent}
-.dia.livre{background:#fff;color:#0f3d30;border-color:#9cc3b2;cursor:pointer}
-.dia.reservado{background:#3b4744;color:#cfd7d4;border-color:#3b4744;text-decoration:line-through;cursor:not-allowed}
-.dia.passado{background:transparent;color:#8d9b96;cursor:default}
-.dia.hoje{box-shadow:0 0 0 2px var(--verde)}
-.dia:focus-visible,.botao:focus-visible,.seta:focus-visible,.voltar:focus-visible,.passo:focus-visible,.atalho:focus-visible{outline:3px solid #2b6cb0;outline-offset:2px}
-.legenda{display:flex;flex-wrap:wrap;gap:8px 14px;padding-top:4px;font-size:12px;font-weight:600;color:#33463e}
-.legenda div{display:flex;align-items:center;gap:6px}.legenda i{width:16px;height:16px;border-radius:5px;display:inline-block}
-.aviso{display:flex;gap:10px;padding:12px 14px;border-radius:14px;background:#e6f0eb;font-size:13px;line-height:1.45;color:#23392f}
-.rodape{text-align:center;font-size:12px;color:#5b6e66}
-.voltar{align-self:flex-start;display:flex;align-items:center;gap:6px;height:44px;padding:0 12px 0 6px;border:none;background:transparent;font:700 14px 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--verde);cursor:pointer}
-.pilula{align-self:flex-start;padding:8px 12px;border-radius:10px;background:var(--verde);color:#fff;font-size:14px;font-weight:700}
-.atalhos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.atalho{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:76px;padding:8px 4px;border-radius:14px;cursor:pointer;font-family:inherit;color:var(--texto);background:#fff;border:1.5px solid var(--linha)}
-.atalho[aria-pressed="true"]{background:#eef7f2;border:2px solid var(--verde)}
-.atalho b{font-size:14px}.atalho span{font-size:12px;color:var(--suave)}.atalho strong{font-size:13px;color:#0f3d30}
-.linha-passo{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0}
-.linha-passo+.linha-passo{border-top:1px solid #edf2ef}
-.linha-passo .rotulo{display:flex;flex-direction:column;gap:2px;min-width:0}
-.linha-passo .rotulo b{font-size:14px}.linha-passo .rotulo span{font-size:12px;color:var(--suave)}
-.controle{display:flex;align-items:center;gap:6px;flex:0 0 auto}
-.passo{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--linha);background:#f7faf8;color:#0f3d30;font:800 20px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;padding:0}
-.passo:disabled{opacity:.35;cursor:default}
-.controle output{min-width:54px;text-align:center;font-size:17px;font-weight:800}
-.total{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:16px;background:var(--verde-esc);color:#fff}
-.total small{font-size:12px;line-height:1.45;color:#b9d3c7}
-.total .regra{margin-top:6px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.1);font-size:12px;font-weight:700}
-details.explica{font-size:13px;color:#33463e;background:#fff;border-radius:14px;padding:10px 14px}
-details.explica summary{cursor:pointer;font-weight:700;min-height:28px}
-.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
-.form .inteiro{grid-column:span 2}
-label{display:block;margin:0 0 6px;font-size:13px;font-weight:600;color:#33463e}
-.campo{width:100%;height:48px;padding:0 14px;border:1.5px solid var(--linha);border-radius:12px;background:#fff;font:500 16px 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--texto);outline:none;-webkit-appearance:none;appearance:none}
-.campo:focus{border-color:var(--verde);box-shadow:0 0 0 3px rgba(15,90,70,.15)}
-textarea.campo{height:88px;padding:12px 14px;resize:none}
-.campo.erro{border-color:#c0392b;background:#fff8f7}
-.msg{margin:5px 0 0;font-size:12px;font-weight:600;color:#a12a1c}
-.resumo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:14px;background:#eef7f2;border:1.5px solid #9cc3b2}
-.resumo b{display:block;font-size:14px;color:var(--verde-esc)}.resumo span{font-size:13px;color:#33463e}
-.resumo-erro{padding:10px 12px;border-radius:12px;background:#fde8e6;color:#8a1c12;font-size:13px;font-weight:600;line-height:1.4}
-.botao{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border:none;border-radius:14px;background:var(--verde);color:#fff;font:800 16px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;text-decoration:none;padding:0 18px}
-.botao.claro{background:#fff;color:var(--verde);border:1.5px solid var(--verde);min-height:46px;font-size:14px}
-.nota{text-align:center;font-size:12px;line-height:1.45;color:#5b6e66}
-.indisponivel{display:flex;flex-direction:column;gap:12px;align-items:stretch;text-align:center;padding:24px 18px;background:#fff;border-radius:20px}
-.indisponivel b{font-size:17px;color:var(--verde-esc)}
-.oculto{display:none!important}
+a{color:inherit}
+.largura{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:40px 0}
+h1,h2,h3{margin:0;color:var(--verde-esc);font-weight:800}
+h2{font-size:26px;line-height:1.2}
+.sub{margin:8px 0 0;font-size:15px;line-height:1.55;color:var(--suave)}
+
+/* topo */
+.barra{position:sticky;top:0;z-index:10;background:var(--fundo);border-bottom:1px solid rgba(226,207,152,.6)}
+.barra .largura{display:flex;align-items:center;justify-content:space-between;gap:12px;height:68px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none}
+.marca img{width:44px;height:44px;object-fit:contain;border-radius:12px;background:#fff;padding:3px}
+.marca b{font-size:17px;font-weight:800;letter-spacing:.5px;color:var(--verde-esc)}
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:14px;border:2px solid var(--verde);background:var(--verde);color:#fff;font:700 16px 'Plus Jakarta Sans',system-ui,sans-serif;text-decoration:none;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.botao.claro{background:transparent;color:var(--verde)}
+.botao.amarelo{background:var(--amarelo);border-color:var(--amarelo);color:var(--verde-esc)}
+.botao.pequeno{min-height:44px;padding:0 16px;font-size:14px}
+.botao:focus-visible,.marca:focus-visible,summary:focus-visible{outline:3px solid #2b6cb0;outline-offset:3px}
+.botao svg{flex:0 0 auto}
+
+/* lugar da foto (enquanto as fotos reais não chegam) */
+.foto{position:relative;margin:0;border-radius:20px;overflow:hidden;background:var(--creme);display:flex;align-items:center;justify-content:center}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.foto .vaga{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px;text-align:center;color:#8a6d1c;font-size:13px;font-weight:700}
+.foto .vaga svg{opacity:.8}
+
+/* capa */
+.capa{padding:24px 0 36px}
+.capa .largura{display:grid;gap:24px}
+.capa .foto{aspect-ratio:4/3}
+.capa h1{font-size:34px;line-height:1.1;letter-spacing:-.3px}
+.capa .sub{font-size:16px}
+.capa .acoes{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.rapido{margin:10px 0 0;font-size:13px;font-weight:600;color:var(--suave)}
+.fatos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.fato{padding:14px 16px;border-radius:14px;background:#fff;border:1px solid var(--linha)}
+.fato b{display:block;font-size:20px;color:var(--verde-esc)}
+.fato span{font-size:13px;color:var(--suave)}
+
+/* galeria */
+.galeria{display:grid;grid-auto-flow:column;grid-auto-columns:78%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 20px 8px;margin:0 -20px;scrollbar-width:none}
+.galeria::-webkit-scrollbar{display:none}
+.galeria .foto{aspect-ratio:4/5;scroll-snap-align:center}
+.dica{margin:8px 0 0;font-size:13px;color:var(--suave);text-align:center}
+
+/* estrutura */
+.itens{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.item{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:16px;background:#fff;border:1px solid var(--linha)}
+.item svg{color:var(--verde)}
+.item b{font-size:16px;color:var(--verde-esc)}
+.item span{font-size:13px;line-height:1.45;color:var(--suave)}
+
+/* tipos de evento */
+.tipos{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.tipos span{padding:10px 16px;border-radius:999px;background:#fff;border:1px solid var(--linha);font-size:14px;font-weight:600;color:var(--verde-esc)}
+.extras{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;font-size:14px;color:var(--verde-esc)}.extras b{flex-basis:100%;font-size:15px}.extras span{padding:10px 16px;border-radius:999px;background:var(--creme);font-weight:700}
+.aviso{margin-top:16px;font-size:13px;line-height:1.5;color:var(--suave)}
+
+/* como funciona */
+.verde{background:var(--verde);color:#fff}
+.verde h2{color:#fff}.verde .sub{color:#d6e7df}
+.passos{position:relative;display:grid;gap:14px;margin:24px 0 0;padding:0;list-style:none;counter-reset:p}
+.passos::before{content:'';position:absolute;left:38px;top:30px;bottom:30px;width:2px;background:rgba(252,216,0,.45)}
+.passos li{position:relative}
+.passos li{display:flex;gap:16px;align-items:flex-start;padding:18px;border-radius:16px;background:rgba(255,255,255,.08);counter-increment:p}
+.passos li::before{content:counter(p);flex:0 0 40px;height:40px;border-radius:12px;background:var(--amarelo);color:var(--verde-esc);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800}
+.passos b{display:block;font-size:16px;margin-bottom:4px}
+.passos span{font-size:14px;line-height:1.5;color:#d6e7df}
+.verde .acoes{margin-top:24px;display:flex}
+
+/* valores */
+.precos{display:grid;gap:12px;margin-top:22px}
+.preco{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;border-radius:16px;background:#fff;border:1px solid var(--linha)}
+.preco b{display:block;font-size:17px;color:var(--verde-esc)}
+.preco span{font-size:14px;color:var(--suave)}
+.preco strong{font-size:20px;color:var(--verde-esc);white-space:nowrap}
+.preco.monte{text-decoration:none;border:1.5px dashed var(--verde);background:transparent}
+.preco.monte strong{font-size:17px;color:var(--verde)}
+.preco.monte:focus-visible{outline:3px solid #2b6cb0;outline-offset:3px}
+.nota{margin-top:14px;font-size:13px;line-height:1.55;color:var(--suave)}
+
+/* perguntas */
+.perguntas{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+details{border-radius:16px;background:#fff;border:1px solid var(--linha)}
+summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:14px 18px;font-size:16px;font-weight:700;color:var(--verde-esc);cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'';flex:0 0 12px;height:12px;border-right:2.5px solid var(--verde);border-bottom:2.5px solid var(--verde);transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s}
+details[open] summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
+#maisPerguntas{margin-top:0}#maisPerguntas[hidden]{display:none}#verMais{align-self:flex-start;margin-top:4px}
+details p{margin:0;padding:0 18px 18px;font-size:15px;line-height:1.6;color:#33463e}
+
+/* onde fica */
+.local{display:grid;gap:16px;margin-top:22px}
+.endereco{display:flex;flex-direction:column;justify-content:center;padding:20px;border-radius:16px;background:#fff;border:1px solid var(--linha)}
+.endereco b{display:block;font-size:17px;color:var(--verde-esc)}
+.endereco span{display:block;margin-top:4px;font-size:15px;line-height:1.5;color:var(--suave)}
+.endereco .acoes{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+
+/* chamada final */
+.final{background:var(--verde);text-align:center}
+.final h2{color:#fff}.final .sub{color:#d6e7df;margin-bottom:22px}.final .rapido{color:#d6e7df}
+.final .largura{display:flex;flex-direction:column;align-items:center}
+.atende{display:grid;grid-template-columns:auto 1fr;gap:12px 20px;align-content:center;padding:24px;border-radius:16px;background:#fff;border:1px solid var(--linha)}
+.atende b{font-size:15px;color:var(--verde-esc)}.atende span{font-size:15px;line-height:1.45;color:var(--suave)}
+@media (max-width:420px){.atende{grid-template-columns:1fr;gap:4px}.atende span{margin-bottom:10px}}
+/* rodapé */
+footer{padding:28px 0 40px;text-align:center;font-size:13px;line-height:1.7;color:var(--suave)}
+footer a{color:var(--verde);font-weight:700}
+
+/* botão fixo no celular */
+.fixo{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,248,229,.97);border-top:1px solid var(--linha);transform:translateY(110%);transition:transform .25s ease}
+.fixo.mostrar{transform:none}
+.fixo .botao{width:100%}
+body{padding-bottom:84px}
+
+@media (min-width:900px){
+  section{padding:56px 0}
+  h2{font-size:32px}
+  .capa{padding:48px 0 56px}
+  .capa .largura{grid-template-columns:1.2fr 1fr;align-items:center;gap:40px}
+  .fato span{white-space:nowrap;font-size:12.5px}
+  .capa .foto{order:2;aspect-ratio:5/4}
+  .capa h1{font-size:46px}
+  .capa .acoes{flex-direction:row}
+  .fatos{grid-template-columns:repeat(4,1fr)}
+  .galeria{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);grid-auto-columns:auto;overflow:visible;margin:0;padding:24px 0 0}
+  .galeria .foto{aspect-ratio:4/3}
+  .dica{display:none}
+  .itens{grid-template-columns:repeat(4,1fr)}
+  .passos{grid-template-columns:repeat(4,1fr)}
+  .passos li{flex-direction:column}
+  .passos li::before{flex:0 0 auto;width:40px}
+  .passos::before{left:38px;right:calc((100% - 42px)/4 - 38px);top:38px;bottom:auto;width:auto;height:2px}
+  .capa .acoes .botao{white-space:nowrap}
+  .precos{grid-template-columns:repeat(3,1fr)}
+  .preco{flex-direction:column;align-items:flex-start}
+  .local{grid-template-columns:1fr 1fr}
+  .endereco .acoes{flex-direction:row}
+  .endereco{background:transparent;border:none;padding:0}
+  .fixo{display:none}
+  body{padding-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fixo,summary::after{transition:none}}
 </style>
 </head>
 <body>
-<main class="pagina">
-  <header class="topo">
-    <img src="logo.png" alt="WIL EVENTOS">
-    <div><div class="marca">WIL EVENTOS</div><div class="local">Espaço para eventos · Teresina-PI</div></div>
-  </header>
+<header class="barra">
+  <div class="largura">
+    <a class="marca" href="./" aria-label="WIL EVENTOS — início"><img src="logo.png" alt=""><b>WIL EVENTOS</b></a>
+    <a class="botao pequeno" href="agenda/">Ver datas</a>
+  </div>
+</header>
 
-  <!-- 1. CALENDÁRIO -->
-  <section id="telaCalendario" class="tela">
-    <div>
-      <h1>Escolha a data do seu evento</h1>
-      <p class="sub">Toque numa data livre, monte seu horário e envie seus dados pelo WhatsApp.</p>
-    </div>
-    <div id="carregando" class="indisponivel"><b>Carregando a agenda…</b></div>
-    <div id="indisponivel" class="indisponivel oculto">
-      <b>Agenda em atualização</b>
-      <div class="sub" style="margin:0">Fale com a gente pelo WhatsApp para consultar as datas disponíveis.</div>
-      <a class="botao" id="linkWhatsSimples" href="#" target="_blank" rel="noopener">Falar pelo WhatsApp</a>
-    </div>
-    <div id="calendario" class="cartao oculto">
-      <div class="nav">
-        <button type="button" class="seta" id="btnAnterior" aria-label="Mês anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
-        <div class="mes"><b id="tituloMes"></b><span id="livresMes"></span></div>
-        <button type="button" class="seta" id="btnProximo" aria-label="Próximo mês"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-      </div>
-      <div class="grade" aria-hidden="true"><div class="semana">D</div><div class="semana">S</div><div class="semana">T</div><div class="semana">Q</div><div class="semana">Q</div><div class="semana">S</div><div class="semana">S</div></div>
-      <div class="grade" id="dias"></div>
-      <div class="legenda">
-        <div><i style="background:#fff;border:1.5px solid #9cc3b2"></i>Livre</div>
-        <div><i style="background:#3b4744"></i>Reservado</div>
+<main>
+  <!-- CAPA -->
+  <section class="capa">
+    <div class="largura">
+      <figure class="foto" data-foto="capa"><img src="fotos/salao-amplo-p.jpg" srcset="fotos/salao-amplo-p.jpg 700w, fotos/salao-amplo.jpg 1400w" sizes="(min-width:900px) 520px, 90vw" alt="Salão coberto do WIL EVENTOS, amplo, com piso claro e estrutura metálica" style="object-position:center 65%" decoding="async"></figure>
+      <div>
+        <h1>Espaço para festas e eventos em Teresina</h1>
+        <p class="sub">Salão coberto para até 300 convidados, piscina e churrasqueira, no bairro Satélite. Veja as datas livres e monte seu orçamento na hora.</p>
+        <div class="acoes">
+          <a class="botao" href="agenda/">Ver datas e montar orçamento</a>
+          <a class="botao claro" id="zapCapa" href="https://wa.me/556192488447?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20WIL%20EVENTOS."><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>WhatsApp</a>
+        </div>
+        <p class="rapido">Leva 1 minuto. Sem cadastro.</p>
+        <div class="fatos">
+          <div class="fato"><b>até 300</b><span>convidados</span></div>
+          <div class="fato"><b>Piscina</b><span>e churrasqueira</span></div>
+          <div class="fato"><b>3h antes</b><span>para montar</span></div>
+          <div class="fato"><b id="aPartir">R$ 700</b><span>a partir de</span></div>
+        </div>
       </div>
     </div>
-    <div class="rodape" id="atualizado"></div>
   </section>
 
-  <!-- 2. MONTE SEU HORÁRIO -->
-  <section id="telaHorario" class="tela oculto">
-    <button type="button" class="voltar" data-ir="telaCalendario"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Voltar ao calendário</button>
-    <div style="display:flex;flex-direction:column;gap:6px">
-      <h1 style="font-size:24px">Monte seu horário</h1>
-      <div class="pilula" data-data-longa></div>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:8px">
-      <span style="font-size:13px;font-weight:700;color:#33463e">Horários mais pedidos</span>
-      <div class="atalhos" id="atalhos"></div>
-    </div>
-    <div class="cartao" style="padding:6px 14px;gap:0">
-      <div class="linha-passo">
-        <div class="rotulo"><b>Início</b><span id="subInicio"></span></div>
-        <div class="controle"><button type="button" class="passo" id="iniMenos" aria-label="Início uma hora mais cedo">–</button><output id="iniTxt" aria-live="polite"></output><button type="button" class="passo" id="iniMais" aria-label="Início uma hora mais tarde">+</button></div>
+  <!-- FOTOS -->
+  <section id="fotos" style="padding-top:8px">
+    <div class="largura">
+      <h2>Conheça o espaço</h2>
+      <div class="galeria" aria-label="Fotos do espaço">
+        <figure class="foto" data-foto="1"><img src="fotos/piscina-p.jpg" srcset="fotos/piscina-p.jpg 700w, fotos/piscina.jpg 1400w" sizes="(min-width:900px) 520px, 90vw" alt="Piscina e churrasqueira em dia de sol" style="object-position:center" loading="lazy" decoding="async"></figure>
+        <figure class="foto" data-foto="2"><img src="fotos/salao-logo-p.jpg" srcset="fotos/salao-logo-p.jpg 700w, fotos/salao-logo.jpg 1400w" sizes="(min-width:900px) 520px, 90vw" alt="Salão coberto com o logo do WIL EVENTOS na parede" style="object-position:center 60%" loading="lazy" decoding="async"></figure>
+        <figure class="foto" data-foto="3"><img src="fotos/salao-entrada-p.jpg" srcset="fotos/salao-entrada-p.jpg 700w, fotos/salao-entrada.jpg 1400w" sizes="(min-width:900px) 520px, 90vw" alt="Vista do salão a partir da entrada, com a piscina à esquerda" style="object-position:center 60%" loading="lazy" decoding="async"></figure>
+        <figure class="foto" data-foto="4"><img src="fotos/churrasqueira-p.jpg" srcset="fotos/churrasqueira-p.jpg 700w, fotos/churrasqueira.jpg 1400w" sizes="(min-width:900px) 520px, 90vw" alt="Churrasqueira coberta ao lado da piscina" style="object-position:center" loading="lazy" decoding="async"></figure>
+        <figure class="foto" data-foto="5"><img src="fotos/cozinha-p.jpg" srcset="fotos/cozinha-p.jpg 700w, fotos/cozinha.jpg 1400w" sizes="(min-width:900px) 520px, 90vw" alt="Cozinha com bancadas e freezer" style="object-position:center 60%" loading="lazy" decoding="async"></figure>
+        <figure class="foto" data-foto="6"><img src="fotos/mangueira-p.jpg" srcset="fotos/mangueira-p.jpg 700w, fotos/mangueira.jpg 1400w" sizes="(min-width:900px) 520px, 90vw" alt="Área calçada com a mangueira, ao lado da piscina, e a cama elástica (alugada à parte)" style="object-position:center" loading="lazy" decoding="async"></figure>
       </div>
-      <div class="linha-passo">
-        <div class="rotulo"><b>Término</b><span id="subFim"></span></div>
-        <div class="controle"><button type="button" class="passo" id="fimMenos" aria-label="Término uma hora mais cedo">–</button><output id="fimTxt" aria-live="polite"></output><button type="button" class="passo" id="fimMais" aria-label="Término uma hora mais tarde">+</button></div>
-      </div>
-      <div style="font-size:12px;line-height:1.5;color:var(--suave);padding:2px 0 8px" id="limitesTxt"></div>
+      <p class="dica">Arraste para o lado para ver mais fotos</p>
     </div>
-    <div class="total" aria-live="polite">
-      <small>Seu horário</small>
-      <div style="font-size:20px;font-weight:800"><span id="horarioTxt"></span> <span style="font-size:14px;font-weight:600;color:#b9d3c7" id="duracaoTxt"></span></div>
-      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:6px"><small style="font-size:13px">Total estimado</small><span style="font-size:24px;font-weight:800" id="totalTxt"></span></div>
-      <small id="contaTxt"></small>
-      <div class="regra oculto" id="regraTxt"></div>
-    </div>
-    <details class="explica"><summary>Como o valor é calculado</summary><div style="line-height:1.6;padding-top:6px" id="explicaTxt"></div></details>
-    <button type="button" class="botao" id="btnContinuar">Continuar</button>
-    <div class="aviso">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f5a46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:1px"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-      <div><b>Montagem incluída:</b> espaço liberado 3h antes do início (<span id="montagemTxt"></span>). Precisa de mais tempo ou de montar na noite anterior? Fale com a gente: dependendo da agenda, liberamos.</div>
-    </div>
-    <div class="nota">Valor estimado. A confirmação vem no orçamento.</div>
   </section>
 
-  <!-- 3. DADOS -->
-  <section id="telaForm" class="oculto">
-    <form id="form" novalidate class="tela">
-      <button type="button" class="voltar" data-ir="telaHorario"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Voltar ao horário</button>
-      <div style="display:flex;flex-direction:column;gap:6px">
-        <h1 style="font-size:24px">Seus dados</h1>
-        <div class="pilula" data-data-longa></div>
+  <!-- ESTRUTURA -->
+  <section id="estrutura" style="padding-top:0">
+    <div class="largura">
+      <h2>O que tem no espaço</h2>
+      <p class="sub">Tudo isso já vem incluído no aluguel, sem custo a mais.</p>
+      <div class="itens">
+        <div class="item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11l10-6 10 6M4 10v10M20 10v10M4 14h16"/></svg><b>Salão coberto</b><span>Para até 300 convidados</span></div>
+        <div class="item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18M5 9v11M19 9v11M8 9V6h8v3"/></svg><b>22 mesas</b><span>Prontas para montar do seu jeito</span></div>
+        <div class="item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v9h10V3M7 12v9M17 12v9M7 16h10"/></svg><b>64 cadeiras</b><span>Para acomodar seus convidados</span></div>
+        <div class="item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17c1.7 0 1.7 1.5 3.3 1.5S7 17 8.7 17s1.7 1.5 3.3 1.5S13.7 17 15.3 17s1.7 1.5 3.4 1.5S20.3 17 22 17"/><path d="M8 14V5.5a2 2 0 0 1 4 0M16 14V5.5a2 2 0 0 0-4 0M8 9h8"/></svg><b>Piscina</b><span>Incluída no aluguel</span></div>
+        <div class="item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0zM8 19l-2 3M16 19l2 3M9 7c0-1.5 1-2 1-3.5M13 7c0-1.5 1-2 1-3.5"/></svg><b>Churrasqueira</b><span>Coberta, perto da piscina</span></div>
+        <div class="item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 12h18M8 4.5h.01M12 4.5h.01M16 4.5h.01"/></svg><b>Fogão industrial</b><span>Traga seu botijão de gás</span></div>
+        <div class="item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 10h14M9 6v2M9 13v3"/></svg><b>Freezer</b><span>Precisa de outro? Alugamos</span></div>
+        <div class="item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><b>Som liberado</b><span>Até o fim do horário contratado</span></div>
       </div>
-      <div class="resumo">
-        <div style="min-width:0"><b id="resumoNome"></b><span id="resumoHorario"></span></div>
-        <button type="button" class="botao claro" data-ir="telaHorario" style="min-height:44px;padding:0 12px;flex:0 0 auto">Alterar</button>
-      </div>
-      <p class="sub" style="margin:0">Preencha os dados abaixo. Eles são usados no orçamento e no contrato.</p>
-      <div class="form">
-        <div class="inteiro"><label for="nome">Nome completo *</label><input id="nome" class="campo" type="text" autocomplete="name" maxlength="80"><p class="msg oculto"></p></div>
-        <div><label for="cpf">CPF *</label><input id="cpf" class="campo" type="text" inputmode="numeric" maxlength="14" placeholder="000.000.000-00"><p class="msg oculto"></p></div>
-        <div><label for="telefone">Telefone *</label><input id="telefone" class="campo" type="tel" inputmode="numeric" autocomplete="tel" maxlength="15" placeholder="(86) 90000-0000"><p class="msg oculto"></p></div>
-        <div class="inteiro"><label for="endereco">Endereço *</label><input id="endereco" class="campo" type="text" autocomplete="address-line1" maxlength="100" placeholder="Rua, avenida…"><p class="msg oculto"></p></div>
-        <div><label for="numero">Número *</label><input id="numero" class="campo" type="text" maxlength="8" placeholder="123 ou S/N"><p class="msg oculto"></p></div>
-        <div><label for="cep">CEP *</label><input id="cep" class="campo" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="64000-000"><p class="msg oculto"></p></div>
-        <div class="inteiro"><label for="bairro">Bairro *</label><input id="bairro" class="campo" type="text" maxlength="60"><p class="msg oculto"></p></div>
-        <div class="inteiro"><label for="tipo">Tipo de evento *</label><input id="tipo" class="campo" type="text" maxlength="60" placeholder="Aniversário, casamento, confraternização…"><p class="msg oculto"></p></div>
-        <div class="inteiro"><label for="obs">Observações</label><textarea id="obs" class="campo" maxlength="300" placeholder="Algo que devemos saber?"></textarea></div>
-      </div>
-      <div id="resumoErro" class="resumo-erro oculto" role="alert"></div>
-      <button type="submit" class="botao"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Enviar pelo WhatsApp</button>
-      <div class="nota">Seus dados vão só para o WhatsApp de reservas do WIL EVENTOS. A data só fica garantida após o pagamento do sinal.</div>
-    </form>
+    </div>
   </section>
 
-  <!-- 4. ENVIADO -->
-  <section id="telaEnviado" class="tela oculto" style="text-align:center">
-    <h1 style="font-size:22px">Quase lá!</h1>
-    <p class="sub" style="margin:0">Abrimos o WhatsApp com a sua mensagem. Se não abriu, toque no botão abaixo e depois em <b>enviar</b>.</p>
-    <a class="botao" id="linkWhats" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a>
-    <button type="button" class="botao claro" id="btnNova">Ver o calendário de novo</button>
+  <!-- TIPOS -->
+  <section style="padding-top:0">
+    <div class="largura">
+      <h2>Para a sua festa</h2>
+      <div class="tipos">
+        <span>Aniversários</span><span>Casamentos</span><span>Chá de bebê e chá revelação</span><span>Confraternizações</span><span>Batizados</span><span>Formaturas</span><span>Réveillon em família</span>
+      </div>
+      <div class="extras"><b>Precisa de mais? Alugamos à parte:</b><span>Freezer extra</span><span>Pula-pula</span><span>Cama elástica</span><span>Piscina de bolinhas</span></div>
+      <p class="aviso">O espaço é alugado só para eventos particulares, sem venda de ingressos, bebidas ou comidas no local.</p>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section class="verde" id="como">
+    <div class="largura">
+      <h2>Como reservar</h2>
+      <p class="sub">Simples, pelo celular, sem cadastro.</p>
+      <ol class="passos">
+        <li><div><b>Escolha a data</b><span>O calendário mostra na hora o que está livre.</span></div></li>
+        <li><div><b>Monte o horário</b><span>Escolha início, término e adicionais. O valor aparece na hora.</span></div></li>
+        <li><div><b>Receba o número</b><span>Seu orçamento ganha um número e vai para o nosso WhatsApp.</span></div></li>
+        <li><div><b>Garanta a data</b><span>Com o pagamento do sinal, a data fica sua.</span></div></li>
+      </ol>
+      <div class="acoes"><a class="botao amarelo" href="agenda/">Ver datas e montar orçamento</a></div>
+    </div>
+  </section>
+
+  <!-- VALORES -->
+  <section id="valores">
+    <div class="largura">
+      <h2>Horários e valores</h2>
+      <p class="sub">Os horários mais pedidos, ou monte o seu.</p>
+      <div class="precos" id="precos">
+        <div class="preco"><div><b>Diurno</b><span>09h às 19h</span></div><strong>R$ 700,00</strong></div>
+        <div class="preco"><div><b>Noturno</b><span>19h às 02h</span></div><strong>R$ 700,00</strong></div>
+        <a class="preco monte" href="agenda/"><div><b>Monte seu horário</b><span>Do seu jeito, entre 07h e 04h</span></div><strong>Montar →</strong></a>
+      </div>
+      <p class="nota" id="notaPrecos">Mínimo de 6 horas, entre 07h e 04h. Você ainda tem 3 horas antes do início para montar e decorar, sem custo.</p>
+    </div>
+  </section>
+
+  <!-- PERGUNTAS -->
+  <section id="perguntas" style="padding-top:0">
+    <div class="largura">
+      <h2>Perguntas frequentes</h2>
+      <div class="perguntas">
+        <details><summary>Como eu garanto a minha data?</summary><p>A data fica garantida com o pagamento do sinal. O restante é pago até as 12h do dia útil anterior ao evento.</p></details>
+        <details><summary>Pode usar a piscina?</summary><p>Pode, ela já está incluída no aluguel. A única regra: criança só na piscina acompanhada de um adulto.</p></details>
+        <details><summary>Posso entrar antes para decorar?</summary><p>Sim. O espaço fica liberado 3 horas antes do início do seu evento para montagem e decoração. Precisa de mais tempo? Combine com a gente: a hora extra de montagem custa R$ 50.</p></details>
+        <details><summary>Posso levar bebida?</summary><p>Sim, as bebidas são trazidas por vocês. É proibido servir bebida alcoólica a menores de 18 anos.</p></details>
+        <details><summary>E se eu precisar mudar a data?</summary><p>Para mudar a data, avise com pelo menos 30 dias de antecedência e negociamos uma nova data, conforme a agenda. Em caso de desistência, o sinal não é devolvido.</p></details>
+        <div id="maisPerguntas" class="perguntas" hidden>
+          <details><summary>O que não pode na decoração?</summary><p>Fita dupla face, cola quente e pregos nas paredes e objetos; nada preso em colunas, paredes ou forro de gesso; fogos e chuva de prata.</p></details>
+          <details><summary>Dá para alugar mais coisas?</summary><p>Sim: freezer extra, pula-pula, cama elástica e piscina de bolinhas, alugados à parte. Dá para incluir direto no seu orçamento pelo site.</p></details>
+          <details><summary>Até que horas pode ter som?</summary><p>Até o fim do horário contratado, com volume que não incomode a vizinhança.</p></details>
+          <details><summary>E se a festa passar do horário?</summary><p>Dá para estender, combinando antes: cada hora a mais custa R$ 100.</p></details>
+          <details><summary>Posso visitar o espaço antes?</summary><p>Pode, sim. Chame no WhatsApp e combinamos um horário.</p></details>
+        </div>
+        <button type="button" class="botao claro" id="verMais" aria-expanded="false" aria-controls="maisPerguntas">Ver mais 5 perguntas</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ONDE FICA -->
+  <section id="onde" style="padding-top:0">
+    <div class="largura">
+      <h2>Onde fica</h2>
+      <div class="local">
+        <div class="endereco">
+          <b>WIL EVENTOS</b>
+          <span>Avenida Giovane Prado, 4066<br>Bairro Satélite · Teresina-PI<br>CEP 64059-250</span>
+          <div class="acoes">
+            <a class="botao" href="https://www.google.com/maps/search/?api=1&amp;query=Avenida%20Giovane%20Prado%2C%204066%2C%20Sat%C3%A9lite%2C%20Teresina%20-%20PI%2C%2064059-250" target="_blank" rel="noopener">Como chegar</a>
+            <a class="botao claro" href="https://wa.me/556192488447?text=Ol%C3%A1!%20Quero%20agendar%20uma%20visita%20ao%20WIL%20EVENTOS.">Agendar visita</a>
+          </div>
+        </div>
+        <div class="atende">
+          <b>Atendimento</b>
+          <span>Pelo WhatsApp (61) 99248-8447</span>
+          <b>Visitas</b>
+          <span>Com hora marcada, para você conhecer o espaço antes de fechar</span>
+          <b>Orçamento</b>
+          <span>Na hora, pelo site, sem cadastro</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- CHAMADA FINAL -->
+  <section class="final">
+    <div class="largura">
+      <h2>Sua data pode estar livre</h2>
+      <p class="sub">Veja agora as datas disponíveis e saia com o valor na mão.</p>
+      <a class="botao amarelo" href="agenda/">Ver datas e montar orçamento</a>
+      <p class="rapido">Leva 1 minuto. Sem cadastro.</p>
+    </div>
   </section>
 </main>
 
+<footer>
+  <div class="largura">
+    WIL EVENTOS · CNPJ 50.135.850/0001-75<br>
+    Avenida Giovane Prado, 4066 · Satélite · Teresina-PI<br>
+    WhatsApp (61) 99248-8447 · <a href="https://www.instagram.com/wileventosoficial" target="_blank" rel="noopener">Instagram @wileventosoficial</a><br>
+    <a href="privacidade/">Política de privacidade</a>
+  </div>
+</footer>
+
+<div class="fixo" id="fixo"><a class="botao" href="agenda/">Ver datas e montar orçamento</a></div>
+
 <script src="precos.js"></script>
-<script src="campos.js"></script>
 <script>
 (function(){
-  'use strict';
-  var WHATS = '556192488447'; // conta registrada no formato antigo (sem o nono dígito)
-  var MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
-  var SEMANA=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
-  var CAMPOS=['nome','cpf','telefone','endereco','numero','cep','bairro','tipo','obs'];
-  var P=window.WilPrecos, C=window.WilCampos;
-  var cfg=P.normalizar(null), reservados={}, mesOffset=0, dataEscolhida='', ini=9, fim=19, tentou=false;
-  var $=function(id){return document.getElementById(id);};
-  function pad(n){return String(n).padStart(2,'0');}
-  function iso(y,m,d){return y+'-'+pad(m+1)+'-'+pad(d);}
-  function br(k){var p=String(k||'').split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:'';}
-  function hojeIso(){var h=new Date();return iso(h.getFullYear(),h.getMonth(),h.getDate());}
-  function linkWhats(t){return 'https://wa.me/'+WHATS+'?text='+encodeURIComponent(t);}
-  function mostrar(id){['telaCalendario','telaHorario','telaForm','telaEnviado'].forEach(function(t){$(t).classList.toggle('oculto',t!==id);});window.scrollTo(0,0);}
-  document.querySelectorAll('[data-ir]').forEach(function(b){b.addEventListener('click',function(){mostrar(b.getAttribute('data-ir'));});});
-  $('linkWhatsSimples').href=linkWhats('Olá! Quero consultar as datas disponíveis no WIL EVENTOS.');
-
-  // ---------- Agenda: só datas reservadas (pagas/confirmadas) + preços ----------
-  fetch('agenda.json?t='+Date.now(),{cache:'no-store'})
-    .then(function(r){if(!r.ok)throw new Error();return r.json();})
-    .then(function(a){
-      if(!a||!a.atualizadoEm||typeof a.datas!=='object')throw new Error();
-      Object.keys(a.datas).forEach(function(k){ if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&a.datas[k]==='reservado') reservados[k]=true; });
-      cfg=P.normalizar(a.precos); ini=cfg.atalhos[0].ini; fim=cfg.atalhos[0].fim;
-      var d=new Date(a.atualizadoEm);
-      $('atualizado').textContent=isNaN(d)?'':'Agenda atualizada em '+pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()+' às '+pad(d.getHours())+':'+pad(d.getMinutes());
-      $('carregando').classList.add('oculto'); $('calendario').classList.remove('oculto');
-      desenhar();
-    })
-    .catch(function(){ $('carregando').classList.add('oculto'); $('indisponivel').classList.remove('oculto'); });
-
-  function desenhar(){
-    var h=new Date(), hoje=hojeIso(), ref=new Date(h.getFullYear(),h.getMonth()+mesOffset,1);
-    var y=ref.getFullYear(), m=ref.getMonth(), total=new Date(y,m+1,0).getDate(), grade=$('dias'), livres=0;
-    grade.textContent='';
-    for(var i=0;i<ref.getDay();i++){var v=document.createElement('div');v.style.height='44px';grade.appendChild(v);}
-    for(var n=1;n<=total;n++){
-      var k=iso(y,m,n), res=!!reservados[k], passado=k<hoje, b=document.createElement('button');
-      b.type='button'; b.textContent=n;
-      b.className='dia '+(passado?'passado':res?'reservado':'livre')+(k===hoje?' hoje':'');
-      b.setAttribute('aria-label',n+' de '+MESES[m].toLowerCase()+', '+(passado?'data passada':res?'reservado':'livre'));
-      if(passado||res) b.disabled=true; else { livres++; b.addEventListener('click',escolherData.bind(null,k)); }
-      grade.appendChild(b);
-    }
-    $('tituloMes').textContent=MESES[m]+' '+y;
-    $('livresMes').textContent=livres===1?'1 data livre':livres+' datas livres';
-    $('btnAnterior').disabled=mesOffset===0; $('btnProximo').disabled=mesOffset===11;
-  }
-  $('btnAnterior').addEventListener('click',function(){if(mesOffset>0){mesOffset--;desenhar();}});
-  $('btnProximo').addEventListener('click',function(){if(mesOffset<11){mesOffset++;desenhar();}});
-
-  function escolherData(k){
-    dataEscolhida=k; tentou=false;
-    var d=new Date(k+'T12:00:00'), s=SEMANA[d.getDay()];
-    var longa=s.charAt(0).toUpperCase()+s.slice(1)+', '+d.getDate()+' de '+MESES[d.getMonth()].toLowerCase()+' de '+d.getFullYear();
-    document.querySelectorAll('[data-data-longa]').forEach(function(e){e.textContent=longa;});
-    if(!cfg.atalhos.some(function(a){return a.ini===ini&&a.fim===fim;})&&(ini<cfg.limiteInicio||fim>cfg.limiteFim)){ini=cfg.atalhos[0].ini;fim=cfg.atalhos[0].fim;}
-    desenharHorario(); mostrarErros({}); mostrar('telaHorario');
-  }
-
-  // ---------- Monte seu horário ----------
-  function desenharHorario(){
-    var maxIni=cfg.limiteFim-cfg.duracaoMinima, minFim=ini+cfg.duracaoMinima, c=P.calcular(cfg,ini,fim);
-    var box=$('atalhos'); box.textContent='';
-    cfg.atalhos.forEach(function(a){
-      var b=document.createElement('button'); b.type='button'; b.className='atalho';
-      b.setAttribute('aria-pressed',String(a.ini===ini&&a.fim===fim));
-      var t1=document.createElement('b'); t1.textContent=a.nome;
-      var t2=document.createElement('span'); t2.textContent=P.hh(a.ini)+'–'+P.hh(a.fim);
-      var t3=document.createElement('strong'); t3.textContent=P.brl(P.calcular(cfg,a.ini,a.fim).total);
-      b.appendChild(t1); b.appendChild(t2); b.appendChild(t3);
-      b.addEventListener('click',function(){ini=a.ini;fim=a.fim;desenharHorario();});
-      box.appendChild(b);
-    });
-    $('iniTxt').textContent=P.hh(ini); $('fimTxt').textContent=P.hh(fim);
-    $('iniMenos').disabled=ini<=cfg.limiteInicio; $('iniMais').disabled=ini>=maxIni;
-    $('fimMenos').disabled=fim<=minFim; $('fimMais').disabled=fim>=cfg.limiteFim;
-    $('subInicio').textContent=ini<=cfg.limiteInicio?'Mais cedo possível ('+P.hh(cfg.limiteInicio)+')':(ini>=maxIni?'Mais tarde possível ('+P.hh(maxIni)+')':'De '+P.hh(cfg.limiteInicio)+' a '+P.hh(maxIni));
-    $('subFim').textContent=fim<=minFim?'Mínimo de '+cfg.duracaoMinima+' horas de evento':(fim>=cfg.limiteFim?'Mais tarde possível ('+P.hh(cfg.limiteFim)+')':(fim>=24?'Termina no dia seguinte':'Até '+P.hh(cfg.limiteFim)+' do dia seguinte'));
-    $('limitesTxt').textContent='Mínimo de '+cfg.duracaoMinima+' horas · das '+P.hh(cfg.limiteInicio)+' às '+P.hh(cfg.limiteFim);
-    $('horarioTxt').textContent=P.hh(c.ini)+' às '+P.hh(c.fim); $('duracaoTxt').textContent='('+c.horas+' horas)';
-    $('totalTxt').textContent=P.brl(c.total); $('contaTxt').textContent='Soma das horas: '+c.conta+' = '+P.brl(c.soma);
-    $('regraTxt').textContent=c.regra; $('regraTxt').classList.toggle('oculto',!c.regra);
-    $('explicaTxt').textContent='Cada hora tem o valor da sua faixa: '+P.descricaoFaixas(cfg)+'. O valor mínimo é '+P.brl(cfg.valorMinimo)+'. Entre '+P.hh(cfg.janelaInicio)+' e '+P.hh(cfg.janelaFim)+', o máximo é '+P.brl(cfg.tetoDiaInteiro)+' (dia inteiro).';
-    $('montagemTxt').textContent='a partir das '+P.hh(Math.max(6,ini-3));
-    $('resumoNome').textContent=P.nomeAtalho(cfg,ini,fim)||'Horário personalizado';
-    $('resumoHorario').textContent=P.hh(c.ini)+' às '+P.hh(c.fim)+' · Total estimado '+P.brl(c.total);
-  }
-  $('iniMenos').addEventListener('click',function(){ini=Math.max(cfg.limiteInicio,ini-1);desenharHorario();});
-  $('iniMais').addEventListener('click',function(){ini=Math.min(cfg.limiteFim-cfg.duracaoMinima,ini+1);fim=Math.max(fim,ini+cfg.duracaoMinima);desenharHorario();});
-  $('fimMenos').addEventListener('click',function(){fim=Math.max(ini+cfg.duracaoMinima,fim-1);desenharHorario();});
-  $('fimMais').addEventListener('click',function(){fim=Math.min(cfg.limiteFim,fim+1);desenharHorario();});
-  $('btnContinuar').addEventListener('click',function(){mostrar('telaForm');});
-  $('btnNova').addEventListener('click',function(){$('form').reset();dataEscolhida='';mostrar('telaCalendario');});
-
-  // ---------- Dados com travas ----------
-  CAMPOS.forEach(function(c){
-    $(c).addEventListener('input',function(){var el=$(c),novo=C.MASCARA[c](el.value);if(novo!==el.value)el.value=novo;if(tentou)mostrarErros(C.validar(ler()));});
-  });
-  function ler(){var d={};CAMPOS.forEach(function(c){d[c]=String($(c).value||'').trim();});return d;}
-  function mostrarErros(e){
-    CAMPOS.forEach(function(c){var el=$(c),msg=el.parentNode.querySelector('.msg');el.classList.toggle('erro',!!e[c]);el.setAttribute('aria-invalid',e[c]?'true':'false');if(msg){msg.textContent=e[c]||'';msg.classList.toggle('oculto',!e[c]);}});
-    var n=Object.keys(e).length;
-    $('resumoErro').textContent=n===1?'Corrija o campo destacado para enviar.':'Corrija os '+n+' campos destacados para enviar.';
-    $('resumoErro').classList.toggle('oculto',n===0);
-  }
-  // Formato fixo: o sistema WIL EVENTOS e o link de orçamento leem esta mensagem.
-  function mensagem(d){
-    var c=P.calcular(cfg,ini,fim), nome=P.nomeAtalho(cfg,ini,fim)||'Horário personalizado';
-    var l=['Olá! Quero solicitar uma data no WIL EVENTOS.','','*SOLICITAÇÃO DE EVENTO — WIL EVENTOS*',
-      'Data: '+br(dataEscolhida),
-      'Período: '+nome+' ('+c.horas+' horas)',
-      'Início: '+P.hhmm(c.ini),
-      'Término: '+P.hhmm(c.fim)+(c.fim>=24?' (dia seguinte)':''),
-      'Valor estimado: '+P.brl(c.total),
-      'Tipo de evento: '+d.tipo,'Nome: '+d.nome,'CPF: '+d.cpf,'Telefone: '+d.telefone,
-      'Endereço: '+d.endereco,'Número: '+d.numero,'Bairro: '+d.bairro,'CEP: '+d.cep];
-    if(d.obs) l.push('Observações: '+d.obs.replace(/\s*\n\s*/g,' '));
-    return l.join('\n');
-  }
-  $('form').addEventListener('submit',function(ev){
-    ev.preventDefault(); tentou=true;
-    var d=ler(), e=C.validar(d); mostrarErros(e);
-    if(Object.keys(e).length){var p=$(Object.keys(e)[0]);if(p)p.focus();return;}
-    var url=linkWhats(mensagem(d)); $('linkWhats').href=url; mostrar('telaEnviado'); window.location.href=url;
-  });
+  // Valores sempre iguais aos do sistema: lidos da mesma agenda que o calendário usa.
+  var P=window.WilPrecos;
+  fetch('agenda.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+    var cfg=P.normalizar(d&&d.precos), h=[];
+    // Só os dois horários prontos mais em conta; o terceiro cartão é "Monte seu horário", sem valor (não assusta com o preço do dia inteiro).
+    cfg.atalhos.map(function(a){return {a:a,t:P.calcular(cfg,a.ini,a.fim).total};}).sort(function(x,y){return x.t-y.t;}).slice(0,2)
+      .sort(function(x,y){return x.a.ini-y.a.ini;}).forEach(function(o){h.push('<div class="preco"><div><b>'+o.a.nome+'</b><span>'+P.hh(o.a.ini)+' às '+P.hh(o.a.fim)+'</span></div><strong>'+P.brl(o.t)+'</strong></div>');});
+    if(h.length){ var m=document.querySelector('#precos .monte'); m.querySelector('span').textContent='Do seu jeito, entre '+P.hh(cfg.limiteInicio)+' e '+P.hh(cfg.limiteFim); document.getElementById('precos').innerHTML=h.join('')+m.outerHTML; }
+    var min=Math.min.apply(null,cfg.atalhos.map(function(a){return P.calcular(cfg,a.ini,a.fim).total;}).concat([cfg.valorMinimo]));
+    document.getElementById('aPartir').textContent='R$ '+Math.round(min).toLocaleString('pt-BR');
+    document.getElementById('notaPrecos').textContent='Mínimo de '+cfg.duracaoMinima+' horas, entre '+P.hh(cfg.limiteInicio)+' e '+P.hh(cfg.limiteFim)+'. Você ainda tem 3 horas antes do início para montar e decorar, sem custo.';
+  }).catch(function(){});
+  var vm=document.getElementById('verMais'), mp=document.getElementById('maisPerguntas');
+  vm.addEventListener('click',function(){var abrir=mp.hidden; mp.hidden=!abrir; vm.setAttribute('aria-expanded',abrir); vm.textContent=abrir?'Mostrar menos':'Ver mais '+mp.querySelectorAll('details').length+' perguntas';});
+  // Botão fixo no celular aparece depois que a capa sai da tela.
+  var fixo=document.getElementById('fixo'), capa=document.querySelector('.capa');
+  if('IntersectionObserver' in window){ var vis={}; var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.className]=e.isIntersecting;}); fixo.classList.toggle('mostrar',!vis['capa']&&!vis['final']);}); io.observe(capa); io.observe(document.querySelector('.final')); }
 })();
 </script>
 </body>
