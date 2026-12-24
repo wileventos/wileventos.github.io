@@ -318,8 +318,19 @@ textarea.campo{height:88px;padding:12px 14px;resize:none}
   $('linkWhatsSimples').href=linkWhats('Olá! Quero consultar as datas disponíveis no WIL EVENTOS.');
 
   // ---------- Agenda: só datas reservadas (pagas/confirmadas) + preços ----------
-  fetch('../agenda.json?t='+Date.now(),{cache:'no-store'})
-    .then(function(r){if(!r.ok)throw new Error();return r.json();})
+  // A agenda vem de dois lugares: o documento público da nuvem (sistema on-line) e o agenda.json (programa instalado).
+  // Usa o mais novo; se um falhar, o outro basta.
+  function agendaNuvem(){
+    return fetch('https://firestore.googleapis.com/v1/projects/'+NUVEM.projeto+'/databases/(default)/documents/publico/agenda?key='+NUVEM.chave,{cache:'no-store'})
+      .then(function(r){if(!r.ok)throw new Error();return r.json();})
+      .then(function(d){return JSON.parse(d.fields.json.stringValue);});
+  }
+  function agendaArquivo(){
+    return fetch('../agenda.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error();return r.json();});
+  }
+  var valida=function(a){return a&&a.atualizadoEm&&typeof a.datas==='object'?a:null;};
+  Promise.all([agendaNuvem().then(valida,function(){return null;}),agendaArquivo().then(valida,function(){return null;})])
+    .then(function(l){var a=l[0],b=l[1];var m=(a&&b)?(String(a.atualizadoEm)>String(b.atualizadoEm)?a:b):(a||b);if(!m)throw new Error();return m;})
     .then(function(a){
       if(!a||!a.atualizadoEm||typeof a.datas!=='object')throw new Error();
       Object.keys(a.datas).forEach(function(k){ if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&a.datas[k]==='reservado') reservados[k]=true; });
