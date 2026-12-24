@@ -83,6 +83,23 @@ textarea.campo{height:88px;padding:12px 14px;resize:none}
 .regras ul{margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.45;color:#33463e}
 .empresa{max-width:480px;margin:0 auto;padding:16px 16px 28px;border-top:1px solid var(--linha);text-align:center;font-size:12px;line-height:1.6;color:#5b6e66}
 .empresa a{color:var(--verde);font-weight:700}
+.dobra>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:0 16px;border-radius:14px;border:1.5px solid var(--linha);background:#fff;font-size:15px;font-weight:700;color:var(--verde);cursor:pointer}
+.dobra>summary::-webkit-details-marker{display:none}
+.dobra>summary::after{content:'+';font-size:22px;font-weight:600;line-height:1}
+.dobra[open]>summary{border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom-color:transparent}
+.dobra[open]>summary::after{content:'–'}
+.dobra[open]>.cartao{border-top-left-radius:0;border-top-right-radius:0;border:1.5px solid var(--linha);border-top:none}
+.dobra>summary span{margin-left:auto;margin-right:8px;font-size:13px;color:var(--suave);font-weight:600}
+.dobra>summary:focus-visible{outline:3px solid #2b6cb0;outline-offset:2px}
+.etapas{display:flex;flex-direction:column;gap:8px}
+.etapas small{font-size:12px;font-weight:700;letter-spacing:.3px;color:#5b6e66;text-transform:uppercase}
+.etapas .barras{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.etapas .barras i{height:6px;border-radius:99px;background:#eadbb0}
+.etapas .barras i.feito{background:var(--verde)}
+.ok-circulo{width:72px;height:72px;margin:4px auto 0;border-radius:50%;background:var(--verde);display:flex;align-items:center;justify-content:center;animation:pop .35s ease-out}
+.ok-circulo path{fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;animation:risco .45s .25s ease-out forwards}
+@keyframes pop{from{transform:scale(.6);opacity:0}}@keyframes risco{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.ok-circulo,.ok-circulo path{animation:none;stroke-dashoffset:0}}
 .oculto{display:none!important}
 </style>
 </head>
@@ -95,6 +112,7 @@ textarea.campo{height:88px;padding:12px 14px;resize:none}
 
   <!-- 1. CALENDÁRIO -->
   <section id="telaCalendario" class="tela">
+    <div class="etapas" aria-label="Passo 1 de 3"><small>Passo 1 de 3 · escolha a data</small><div class="barras"><i class="feito"></i><i></i><i></i></div></div>
     <div>
       <h1>Escolha a data do seu evento</h1>
       <p class="sub">Toque numa data livre, monte seu horário e veja o valor na hora. Sem cadastro.</p>
@@ -124,6 +142,7 @@ textarea.campo{height:88px;padding:12px 14px;resize:none}
   <!-- 2. MONTE SEU HORÁRIO -->
   <section id="telaHorario" class="tela oculto">
     <button type="button" class="voltar" data-ir="telaCalendario"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Voltar ao calendário</button>
+    <div class="etapas" aria-label="Passo 2 de 3"><small>Passo 2 de 3 · monte o horário</small><div class="barras"><i class="feito"></i><i class="feito"></i><i></i></div></div>
     <div style="display:flex;flex-direction:column;gap:6px">
       <h1 style="font-size:24px">Monte seu horário</h1>
       <div class="pilula" data-data-longa></div>
@@ -132,6 +151,7 @@ textarea.campo{height:88px;padding:12px 14px;resize:none}
       <span style="font-size:13px;font-weight:700;color:#33463e">Horários mais pedidos</span>
       <div class="atalhos" id="atalhos"></div>
     </div>
+    <details class="dobra" id="dobraHorario"><summary>Montar outro horário</summary>
     <div class="cartao" style="padding:6px 14px;gap:0">
       <div class="linha-passo">
         <div class="rotulo"><b>Início</b><span id="subInicio"></span></div>
@@ -143,10 +163,13 @@ textarea.campo{height:88px;padding:12px 14px;resize:none}
       </div>
       <div style="font-size:12px;line-height:1.5;color:var(--suave);padding:2px 0 8px" id="limitesTxt"></div>
     </div>
-    <div class="cartao oculto" id="cartaoAdicionais" style="padding:6px 14px;gap:0">
-      <div style="padding:10px 0 4px"><b>Adicionais</b><div style="font-size:13px;color:var(--suave)">Opcional: some ao seu orçamento</div></div>
+    </details>
+    <details class="dobra oculto" id="cartaoAdicionais"><summary>Brinquedos e extras <span id="qtdExtras"></span></summary>
+    <div class="cartao" style="padding:6px 14px;gap:0">
+      <div style="padding:10px 0 4px;font-size:13px;color:var(--suave)">Opcional: some ao seu orçamento</div>
       <div id="listaAdicionais"></div>
     </div>
+    </details>
     <div class="total" aria-live="polite">
       <small>Seu horário</small>
       <div style="font-size:20px;font-weight:800"><span id="horarioTxt"></span> <span style="font-size:14px;font-weight:600;color:#b9d3c7" id="duracaoTxt"></span></div>
@@ -167,6 +190,7 @@ textarea.campo{height:88px;padding:12px 14px;resize:none}
   <section id="telaForm" class="oculto">
     <form id="form" novalidate class="tela">
       <button type="button" class="voltar" data-ir="telaHorario"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Voltar ao horário</button>
+      <div class="etapas" aria-label="Passo 3 de 3"><small>Passo 3 de 3 · seus dados</small><div class="barras"><i class="feito"></i><i class="feito"></i><i class="feito"></i></div></div>
       <div style="display:flex;flex-direction:column;gap:6px">
         <h1 style="font-size:24px">Seus dados</h1>
         <div class="pilula" data-data-longa></div>
@@ -199,10 +223,11 @@ textarea.campo{height:88px;padding:12px 14px;resize:none}
 
   <!-- 4. ENVIADO -->
   <section id="telaEnviado" class="tela oculto" style="text-align:center">
-    <h1 style="font-size:22px">Orçamento gerado!</h1>
+    <div class="ok-circulo" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1 style="font-size:24px">Pronto! Seu orçamento está feito</h1>
     <div id="caixaCodigo" class="oculto"><p class="sub" style="margin:0 0 8px">Número do seu orçamento</p><div class="codigo" id="codigoTxt"></div><p class="sub" style="margin:8px 0 0">Guarde este número: com ele a Wil encontra tudo o que você montou.</p></div>
     <button type="button" class="botao claro" id="btnPdf">Baixar meu orçamento em PDF</button>
-    <p class="sub" style="margin:0">Último passo: toque no botão abaixo para mandar o orçamento para a Wil no WhatsApp e depois em <b>enviar</b>.</p>
+    <p class="sub" style="margin:0">Agora é só mandar para a Wil no WhatsApp. Ela responde e, com o sinal, a data fica sua.</p>
     <a class="botao" id="linkWhats" href="#" target="_blank" rel="noopener">Mandar para a Wil no WhatsApp</a>
     <button type="button" class="botao claro" id="btnNova">Ver o calendário de novo</button>
   </section>
@@ -295,6 +320,8 @@ textarea.campo{height:88px;padding:12px 14px;resize:none}
   // ---------- Monte seu horário ----------
   function desenharHorario(){
     var maxIni=cfg.limiteFim-cfg.duracaoMinima, minFim=ini+cfg.duracaoMinima, c=P.calcular(cfg,ini,fim);
+    var dh=$('dobraHorario'); if(dh&&!dh.open&&!cfg.atalhos.some(function(x){return x.ini===ini&&x.fim===fim;})) dh.open=true;
+    var nx=cfg.adicionais.reduce(function(t,x){return t+(qtd[x.nome]||0);},0); if($('qtdExtras')) $('qtdExtras').textContent=nx?nx+(nx===1?' item':' itens'):'';
     var box=$('atalhos'); box.textContent='';
     cfg.atalhos.forEach(function(a){
       var b=document.createElement('button'); b.type='button'; b.className='atalho';

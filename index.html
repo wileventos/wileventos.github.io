@@ -52,7 +52,8 @@ h2{font-size:26px;line-height:1.2}
 .capa h1{font-size:34px;line-height:1.1;letter-spacing:-.3px}
 .capa .sub{font-size:16px}
 .capa .acoes{display:flex;flex-direction:column;gap:12px;margin-top:22px}
-.fatos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.rapido{margin:10px 0 0;font-size:13px;font-weight:600;color:var(--suave)}
+.fatos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
 .fato{padding:14px 16px;border-radius:14px;background:#fff;border:1px solid var(--linha)}
 .fato b{display:block;font-size:20px;color:var(--verde-esc)}
 .fato span{font-size:13px;color:var(--suave)}
@@ -79,7 +80,9 @@ h2{font-size:26px;line-height:1.2}
 /* como funciona */
 .verde{background:var(--verde);color:#fff}
 .verde h2{color:#fff}.verde .sub{color:#d6e7df}
-.passos{display:grid;gap:14px;margin:24px 0 0;padding:0;list-style:none;counter-reset:p}
+.passos{position:relative;display:grid;gap:14px;margin:24px 0 0;padding:0;list-style:none;counter-reset:p}
+.passos::before{content:'';position:absolute;left:38px;top:30px;bottom:30px;width:2px;background:rgba(252,216,0,.45)}
+.passos li{position:relative}
 .passos li{display:flex;gap:16px;align-items:flex-start;padding:18px;border-radius:16px;background:rgba(255,255,255,.08);counter-increment:p}
 .passos li::before{content:counter(p);flex:0 0 40px;height:40px;border-radius:12px;background:var(--amarelo);color:var(--verde-esc);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800}
 .passos b{display:block;font-size:16px;margin-bottom:4px}
@@ -106,13 +109,17 @@ details p{margin:0;padding:0 18px 18px;font-size:15px;line-height:1.6;color:#334
 
 /* onde fica */
 .local{display:grid;gap:16px;margin-top:22px}
-.endereco{padding:20px;border-radius:16px;background:#fff;border:1px solid var(--linha)}
+.endereco{display:flex;flex-direction:column;justify-content:center;padding:20px;border-radius:16px;background:#fff;border:1px solid var(--linha)}
 .endereco b{display:block;font-size:17px;color:var(--verde-esc)}
 .endereco span{display:block;margin-top:4px;font-size:15px;line-height:1.5;color:var(--suave)}
 .endereco .acoes{display:flex;flex-direction:column;gap:10px;margin-top:16px}
 
+/* chamada final */
+.final{background:var(--verde);text-align:center}
+.final h2{color:#fff}.final .sub{color:#d6e7df;margin-bottom:22px}.final .rapido{color:#d6e7df}
+.final .largura{display:flex;flex-direction:column;align-items:center}
 /* rodapé */
-footer{padding:28px 0 40px;border-top:1px solid var(--linha);text-align:center;font-size:13px;line-height:1.7;color:var(--suave)}
+footer{padding:28px 0 40px;text-align:center;font-size:13px;line-height:1.7;color:var(--suave)}
 footer a{color:var(--verde);font-weight:700}
 
 /* botão fixo no celular */
@@ -138,6 +145,7 @@ body{padding-bottom:84px}
   .passos{grid-template-columns:repeat(4,1fr)}
   .passos li{flex-direction:column}
   .passos li::before{flex:0 0 auto;width:40px}
+  .passos::before{left:38px;right:calc((100% - 42px)/4 - 38px);top:38px;bottom:auto;width:auto;height:2px}
   .capa .acoes .botao{white-space:nowrap}
   .precos{grid-template-columns:repeat(3,1fr)}
   .preco{flex-direction:column;align-items:flex-start}
@@ -153,7 +161,7 @@ body{padding-bottom:84px}
 <header class="barra">
   <div class="largura">
     <a class="marca" href="./" aria-label="WIL EVENTOS — início"><img src="logo.png" alt=""><b>WIL EVENTOS</b></a>
-    <a class="botao pequeno" href="agenda/">Ver datas livres</a>
+    <a class="botao pequeno" href="agenda/">Ver datas</a>
   </div>
 </header>
 
@@ -169,6 +177,7 @@ body{padding-bottom:84px}
           <a class="botao" href="agenda/">Ver datas e montar orçamento</a>
           <a class="botao claro" id="zapCapa" href="https://wa.me/556192488447?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20WIL%20EVENTOS."><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>WhatsApp</a>
         </div>
+        <p class="rapido">Leva 1 minuto. Sem cadastro.</p>
         <div class="fatos">
           <div class="fato"><b>até 300</b><span>convidados</span></div>
           <div class="fato"><b>Piscina</b><span>e churrasqueira</span></div>
@@ -236,7 +245,7 @@ body{padding-bottom:84px}
         <li><div><b>Receba o número</b><span>Seu orçamento ganha um número e vai para o nosso WhatsApp.</span></div></li>
         <li><div><b>Garanta a data</b><span>Com o pagamento do sinal, a data fica sua.</span></div></li>
       </ol>
-      <div class="acoes"><a class="botao amarelo" href="agenda/">Começar agora</a></div>
+      <div class="acoes"><a class="botao amarelo" href="agenda/">Ver datas e montar orçamento</a></div>
     </div>
   </section>
 
@@ -293,6 +302,15 @@ body{padding-bottom:84px}
       </div>
     </div>
   </section>
+  <!-- CHAMADA FINAL -->
+  <section class="final">
+    <div class="largura">
+      <h2>Sua data pode estar livre</h2>
+      <p class="sub">Veja agora as datas disponíveis e saia com o valor na mão.</p>
+      <a class="botao amarelo" href="agenda/">Ver datas e montar orçamento</a>
+      <p class="rapido">Leva 1 minuto. Sem cadastro.</p>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -322,7 +340,7 @@ body{padding-bottom:84px}
   vm.addEventListener('click',function(){var abrir=mp.hidden; mp.hidden=!abrir; vm.setAttribute('aria-expanded',abrir); vm.textContent=abrir?'Mostrar menos':'Ver mais '+mp.querySelectorAll('details').length+' perguntas';});
   // Botão fixo no celular aparece depois que a capa sai da tela.
   var fixo=document.getElementById('fixo'), capa=document.querySelector('.capa');
-  if('IntersectionObserver' in window) new IntersectionObserver(function(e){fixo.classList.toggle('mostrar',!e[0].isIntersecting);}).observe(capa);
+  if('IntersectionObserver' in window){ var vis={}; var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.className]=e.isIntersecting;}); fixo.classList.toggle('mostrar',!vis['capa']&&!vis['final']);}); io.observe(capa); io.observe(document.querySelector('.final')); }
 })();
 </script>
 </body>
