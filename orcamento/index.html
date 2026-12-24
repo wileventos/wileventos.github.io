@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Orçamento — WIL EVENTOS</title>
-<meta name="theme-color" content="#0f5a46">
+<meta name="theme-color" content="#FFF8E5">
 <link rel="icon" href="icone-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icone-180.png">
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--verde:#0f5a46;--verde-esc:#0f2a21;--texto:#13261f;--suave:#4d6158;--fundo:#f3f6f4;--linha:#cbd8d1}
+:root{--verde:#005335;--verde-esc:#003a25;--texto:#13261f;--suave:#4d6158;--fundo:#FFF8E5;--linha:#e2cf98}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--fundo);color:var(--texto);font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-text-size-adjust:100%}
 .pagina{max-width:520px;margin:0 auto;padding:16px 14px 150px;display:flex;flex-direction:column;gap:14px}
@@ -479,14 +479,25 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #2b6c
   $('btnEnviar').addEventListener('click',function(){
     if(!prontoParaEnviar())return;
     try{
-      garantirNumero();var doc=gerarPdf();var blob=doc.output('blob');var arq=new File([blob],nomeArquivo(),{type:'application/pdf'});
+      garantirNumero();salvarNoSistema();var doc=gerarPdf();var blob=doc.output('blob');var arq=new File([blob],nomeArquivo(),{type:'application/pdf'});
       if(navigator.canShare&&navigator.canShare({files:[arq]})){
         navigator.share({files:[arq],title:'Orçamento WIL EVENTOS nº '+numeroAtual}).then(function(){avisar('ok','Orçamento nº '+numeroAtual+' enviado. Agora use "Copiar resumo para o sistema" quando for lançar no computador.');}).catch(function(e){if(e&&e.name!=='AbortError')avisar('erro','Não foi possível compartilhar: '+e.message);});
       }else{doc.save(nomeArquivo());avisar('info','Este aparelho não permite compartilhar direto. O PDF foi baixado: anexe-o na conversa do WhatsApp.');}
     }catch(e){avisar('erro',e.message||String(e));}
   });
-  $('btnBaixar').addEventListener('click',function(){if(!prontoParaEnviar())return;try{garantirNumero();gerarPdf().save(nomeArquivo());avisar('ok','PDF do orçamento nº '+numeroAtual+' baixado.');}catch(e){avisar('erro',e.message||String(e));}});
+  $('btnBaixar').addEventListener('click',function(){if(!prontoParaEnviar())return;try{garantirNumero();salvarNoSistema();gerarPdf().save(nomeArquivo());avisar('ok','PDF do orçamento nº '+numeroAtual+' baixado.');}catch(e){avisar('erro',e.message||String(e));}});
 
+  // ---------- envio direto ao sistema (quando a Wil ou o Weligton estão logados no app neste aparelho) ----------
+  var salvos=lerLocal('wilOrc.salvos',{});
+  function salvarNoSistema(){
+    if(!window.wilSistema||!window.wilSistema.pronto||salvos[numeroAtual])return;
+    var d=lerCliente(),t=calcularTotais();
+    window.wilSistema.salvar({numeroOrcamento:numeroAtual,data:$('data').value,horaInicio:P.hhmm(ini),horaFim:P.hhmm(fim),total:t.total,
+      pessoal:{cliente:d.nome,telefone:d.telefone,cpf:d.cpf,obs:String($('obs').value||'').trim(),resumo:resumo()}})
+      .then(function(){salvos[numeroAtual]=new Date().toISOString();gravarLocal('wilOrc.salvos',salvos);var b=$('selSistema');if(b){b.className='status ok';b.textContent='✓ Orçamento nº '+numeroAtual+' salvo no sistema. Ele aparece no computador sozinho.';}})
+      .catch(function(e){var b=$('selSistema');if(b){b.className='status erro';b.textContent='Não consegui salvar no sistema agora: use "Copiar resumo para o sistema". ('+(e&&e.message||e)+')';}});
+  }
+  window.wilOrcamentoAoLogar=function(){var b=$('selSistema');if(b){b.className='status info';b.classList.remove('oculto');b.textContent='Você está conectado ao sistema: ao enviar ou baixar, o orçamento vai direto para o computador.';}var c=$('btnCopiar');if(c)c.classList.add('oculto');};
   // ---------- resumo para o sistema ----------
   function resumo(){
     var d=lerCliente(),t=calcularTotais(),c={ini:ini,fim:fim};
@@ -526,6 +537,29 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #2b6c
   desenharItens();desenharHorario();atualizarEmitente();
   if(!serie()) abrirAjustes();
 })();
+</script>
+<script type="module">
+// Usa a mesma sessão e a mesma frase-chave do app (wileventos.github.io/app): nada de login aqui.
+try{
+  const { firebaseConfig } = await import('../app/config.js');
+  const { lerChave, cifrar } = await import('../app/cripto.js');
+  const fb = await import('../app/vendor/firebase-wil.js');
+  if (firebaseConfig) {
+    const app = fb.initializeApp(firebaseConfig, 'orcamento');
+    const auth = fb.getAuth(app); await fb.setPersistence(auth, fb.browserLocalPersistence);
+    const db = fb.initializeFirestore(app, {});
+    fb.onAuthStateChanged(auth, async (u) => {
+      const chave = u ? await lerChave() : null;
+      if (!u || !chave) return;
+      window.wilSistema = { pronto: true, salvar: async (o) => {
+        const pessoal = await cifrar(o.pessoal, chave);
+        const ref = fb.doc(fb.collection(db, 'empresas/wil/pedidos'));
+        await fb.setDoc(ref, { tipo: 'orcamento', numeroOrcamento: o.numeroOrcamento, data: o.data, horaInicio: o.horaInicio, horaFim: o.horaFim, total: o.total, pessoal, criadoPor: u.uid, criadoEm: new Date().toISOString(), importado: false });
+      } };
+      window.wilOrcamentoAoLogar && window.wilOrcamentoAoLogar();
+    });
+  }
+} catch (e) { console.warn('Orçamento sem conexão com o sistema:', e); }
 </script>
 </body>
 </html>

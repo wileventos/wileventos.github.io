@@ -1,5 +1,5 @@
 // Guarda o app no celular para abrir sem internet. Os dados ficam no cache do Firestore.
-const CACHE = 'wil-app-v2';
+const CACHE = 'wil-app-v3';
 const ARQUIVOS = ['./', './index.html', './app.js', './nuvem.js', './cripto.js', './recibo.js', './config.js', './vendor/firebase-wil.js', '../precos.js', '../vendor/jspdf.umd.min.js', './icone-192.png', './manifest.webmanifest'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQUIVOS)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
