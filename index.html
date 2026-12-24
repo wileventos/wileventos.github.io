@@ -151,6 +151,7 @@ body{padding-bottom:84px}
   .preco{flex-direction:column;align-items:flex-start}
   .local{grid-template-columns:1fr 1fr}
   .endereco .acoes{flex-direction:row}
+  .endereco{background:transparent;border:none;padding:0}
   .fixo{display:none}
   body{padding-bottom:0}
 }
@@ -172,7 +173,7 @@ body{padding-bottom:84px}
       <figure class="foto" data-foto="capa"><img src="fotos/salao-amplo-p.jpg" srcset="fotos/salao-amplo-p.jpg 700w, fotos/salao-amplo.jpg 1400w" sizes="(min-width:900px) 520px, 90vw" alt="Salão coberto do WIL EVENTOS, amplo, com piso claro e estrutura metálica" style="object-position:center 65%" decoding="async"></figure>
       <div>
         <h1>Espaço para festas e eventos em Teresina</h1>
-        <p class="sub">Salão coberto para até 300 convidados, piscina e churrasqueira, no bairro Satélite. Veja as datas livres e monte seu orçamento na hora, sem cadastro.</p>
+        <p class="sub">Salão coberto para até 300 convidados, piscina e churrasqueira, no bairro Satélite. Veja as datas livres e monte seu orçamento na hora.</p>
         <div class="acoes">
           <a class="botao" href="agenda/">Ver datas e montar orçamento</a>
           <a class="botao claro" id="zapCapa" href="https://wa.me/556192488447?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20WIL%20EVENTOS."><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>WhatsApp</a>
@@ -205,7 +206,7 @@ body{padding-bottom:84px}
   </section>
 
   <!-- ESTRUTURA -->
-  <section id="estrutura">
+  <section id="estrutura" style="padding-top:0">
     <div class="largura">
       <h2>O que tem no espaço</h2>
       <p class="sub">Tudo o que já vem incluído no valor da locação.</p>
@@ -213,7 +214,7 @@ body{padding-bottom:84px}
         <div class="item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.6c2.6.2 4.4 2 5 5.4"/></svg><b>Até 300 convidados</b><span>Salão coberto e área externa</span></div>
         <div class="item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18M5 9v11M19 9v11M8 9V6h8v3"/></svg><b>25 mesas</b><span>Prontas para montar do seu jeito</span></div>
         <div class="item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v9h10V3M7 12v9M17 12v9M7 16h10"/></svg><b>64 cadeiras</b><span>Para acomodar seus convidados</span></div>
-        <div class="item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17c1.7 0 1.7 1.5 3.3 1.5S7 17 8.7 17s1.7 1.5 3.3 1.5S13.7 17 15.3 17s1.7 1.5 3.4 1.5S20.3 17 22 17"/><path d="M8 14V5.5a2 2 0 0 1 4 0M16 14V5.5a2 2 0 0 0-4 0M8 9h8"/></svg><b>Piscina</b><span>Incluída no aluguel, ao lado do salão</span></div>
+        <div class="item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17c1.7 0 1.7 1.5 3.3 1.5S7 17 8.7 17s1.7 1.5 3.3 1.5S13.7 17 15.3 17s1.7 1.5 3.4 1.5S20.3 17 22 17"/><path d="M8 14V5.5a2 2 0 0 1 4 0M16 14V5.5a2 2 0 0 0-4 0M8 9h8"/></svg><b>Piscina</b><span>Incluída no aluguel</span></div>
         <div class="item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0zM8 19l-2 3M16 19l2 3M9 7c0-1.5 1-2 1-3.5M13 7c0-1.5 1-2 1-3.5"/></svg><b>Churrasqueira</b><span>Coberta, perto da piscina</span></div>
         <div class="item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 12h18M8 4.5h.01M12 4.5h.01M16 4.5h.01"/></svg><b>Fogão industrial</b><span>Traga seu botijão de gás</span></div>
         <div class="item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 10h14M9 6v2M9 13v3"/></svg><b>Freezer</b><span>Para bebidas e comidas da festa</span></div>
