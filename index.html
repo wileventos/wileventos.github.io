@@ -121,6 +121,9 @@ details p{margin:0;padding:0 18px 18px;font-size:15px;line-height:1.6;color:#334
 .final{background:var(--verde);text-align:center}
 .final h2{color:#fff}.final .sub{color:#d6e7df;margin-bottom:22px}.final .rapido{color:#d6e7df}
 .final .largura{display:flex;flex-direction:column;align-items:center}
+.atende{display:grid;grid-template-columns:auto 1fr;gap:12px 20px;align-content:center;padding:24px;border-radius:16px;background:#fff;border:1px solid var(--linha)}
+.atende b{font-size:15px;color:var(--verde-esc)}.atende span{font-size:15px;line-height:1.45;color:var(--suave)}
+@media (max-width:420px){.atende{grid-template-columns:1fr;gap:4px}.atende span{margin-bottom:10px}}
 /* rodapé */
 footer{padding:28px 0 40px;text-align:center;font-size:13px;line-height:1.7;color:var(--suave)}
 footer a{color:var(--verde);font-weight:700}
@@ -202,7 +205,7 @@ body{padding-bottom:84px}
         <figure class="foto" data-foto="3"><img src="fotos/salao-entrada-p.jpg" srcset="fotos/salao-entrada-p.jpg 700w, fotos/salao-entrada.jpg 1400w" sizes="(min-width:900px) 520px, 90vw" alt="Vista do salão a partir da entrada, com a piscina à esquerda" style="object-position:center 60%" loading="lazy" decoding="async"></figure>
         <figure class="foto" data-foto="4"><img src="fotos/churrasqueira-p.jpg" srcset="fotos/churrasqueira-p.jpg 700w, fotos/churrasqueira.jpg 1400w" sizes="(min-width:900px) 520px, 90vw" alt="Churrasqueira coberta ao lado da piscina" style="object-position:center" loading="lazy" decoding="async"></figure>
         <figure class="foto" data-foto="5"><img src="fotos/cozinha-p.jpg" srcset="fotos/cozinha-p.jpg 700w, fotos/cozinha.jpg 1400w" sizes="(min-width:900px) 520px, 90vw" alt="Cozinha com bancadas e freezer" style="object-position:center 60%" loading="lazy" decoding="async"></figure>
-        <figure class="foto" data-foto="6"><img src="fotos/area-verde-p.jpg" srcset="fotos/area-verde-p.jpg 700w, fotos/area-verde.jpg 1400w" sizes="(min-width:900px) 520px, 90vw" alt="Área externa com mangueira e cama elástica (alugada à parte)" style="object-position:center" loading="lazy" decoding="async"></figure>
+        <figure class="foto" data-foto="6"><img src="fotos/piscina-casa-p.jpg" srcset="fotos/piscina-casa-p.jpg 700w, fotos/piscina-casa.jpg 1400w" sizes="(min-width:900px) 520px, 90vw" alt="Área calçada em volta da piscina" style="object-position:center 70%" loading="lazy" decoding="async"></figure>
       </div>
       <p class="dica">Arraste para o lado para ver mais fotos</p>
     </div>
@@ -302,7 +305,14 @@ body{padding-bottom:84px}
             <a class="botao claro" href="https://wa.me/556192488447?text=Ol%C3%A1!%20Quero%20agendar%20uma%20visita%20ao%20WIL%20EVENTOS.">Agendar visita</a>
           </div>
         </div>
-        <figure class="foto" data-foto="7" style="aspect-ratio:16/10"><img src="fotos/piscina-casa-p.jpg" srcset="fotos/piscina-casa-p.jpg 700w, fotos/piscina-casa.jpg 1400w" sizes="(min-width:900px) 520px, 90vw" alt="Área da piscina em dia de sol" style="object-position:center 70%" loading="lazy" decoding="async"></figure>
+        <div class="atende">
+          <b>Atendimento</b>
+          <span>Pelo WhatsApp (61) 99248-8447</span>
+          <b>Visitas</b>
+          <span>Com hora marcada, para você conhecer o espaço antes de fechar</span>
+          <b>Orçamento</b>
+          <span>Na hora, pelo site, sem cadastro</span>
+        </div>
       </div>
     </div>
   </section>
