@@ -100,6 +100,9 @@ textarea.campo{height:88px;padding:12px 14px;resize:none}
 .ok-circulo path{fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;animation:risco .45s .25s ease-out forwards}
 @keyframes pop{from{transform:scale(.6);opacity:0}}@keyframes risco{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.ok-circulo,.ok-circulo path{animation:none;stroke-dashoffset:0}}
+.links-fim{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;color:#5b6e66}
+.link{min-height:44px;padding:0 6px;border:0;background:none;font:700 15px 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--verde);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.link:focus-visible{outline:3px solid #2b6cb0;outline-offset:2px;border-radius:6px}
 .oculto{display:none!important}
 </style>
 </head>
@@ -224,12 +227,11 @@ textarea.campo{height:88px;padding:12px 14px;resize:none}
   <!-- 4. ENVIADO -->
   <section id="telaEnviado" class="tela oculto" style="text-align:center">
     <div class="ok-circulo" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-    <h1 style="font-size:24px">Pronto! Seu orçamento está feito</h1>
-    <div id="caixaCodigo" class="oculto"><p class="sub" style="margin:0 0 8px">Número do seu orçamento</p><div class="codigo" id="codigoTxt"></div><p class="sub" style="margin:8px 0 0">Guarde este número: com ele a Wil encontra tudo o que você montou.</p></div>
-    <button type="button" class="botao claro" id="btnPdf">Baixar meu orçamento em PDF</button>
+    <h1 style="font-size:24px">Pronto! Orçamento feito</h1>
+    <div id="caixaCodigo" class="oculto"><p class="sub" style="margin:0 0 8px">Número do seu orçamento</p><div class="codigo" id="codigoTxt"></div><p class="sub" style="margin:8px 0 0">Guarde este número: com ele a Wil encontra tudo.</p></div>
     <p class="sub" style="margin:0">Agora é só mandar para a Wil no WhatsApp. Ela responde e, com o sinal, a data fica sua.</p>
-    <a class="botao" id="linkWhats" href="#" target="_blank" rel="noopener">Mandar para a Wil no WhatsApp</a>
-    <button type="button" class="botao claro" id="btnNova">Ver o calendário de novo</button>
+    <a class="botao" id="linkWhats" href="#" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Mandar para a Wil no WhatsApp</a>
+    <div class="links-fim"><button type="button" class="link" id="btnPdf">Baixar em PDF</button><span aria-hidden="true">·</span><button type="button" class="link" id="btnNova">Ver o calendário de novo</button></div>
   </section>
 </main>
 <footer class="empresa">WIL EVENTOS · CNPJ 50.135.850/0001-75<br>Espaço para eventos · Teresina-PI<br><a href="../privacidade/">Política de privacidade</a></footer>
