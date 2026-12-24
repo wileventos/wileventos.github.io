@@ -17,7 +17,36 @@
 :root{--verde:#005335;--verde-esc:#003a25;--texto:#13261f;--suave:#4d6158;--fundo:#FFF8E5;--linha:#e2cf98;--amarelo:#FCD800}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--fundo);color:var(--texto);font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-text-size-adjust:100%}
-.pagina{max-width:480px;margin:0 auto;padding:22px 16px 32px;display:flex;flex-direction:column;gap:18px}
+.pagina{max-width:1080px;margin:0 auto;padding:24px 20px 40px;display:flex;flex-direction:column;gap:18px}
+.barra{position:sticky;top:0;z-index:10;background:var(--fundo);border-bottom:1px solid rgba(226,207,152,.6)}
+.barra .largura{max-width:1080px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;height:68px}
+.marca-link{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.marca-link img{width:44px;height:44px;object-fit:contain;border-radius:12px;background:#fff;padding:3px}
+.marca-link b{white-space:nowrap;font-size:17px;font-weight:800;letter-spacing:.5px;color:var(--verde-esc)}
+.botao-topo{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:14px;border:2px solid var(--verde);color:var(--verde);font-weight:700;font-size:14px;text-decoration:none}
+.marca-link:focus-visible,.botao-topo:focus-visible{outline:3px solid #2b6cb0;outline-offset:3px}
+.cab,.principal,.lado{display:flex;flex-direction:column;gap:16px;min-width:0}
+.cab{gap:14px}
+.cartao-lado{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:16px;background:#fff;border:1px solid var(--linha)}
+.cartao-lado b{font-size:16px;color:var(--verde-esc)}.cartao-lado p{margin:0;font-size:14px;line-height:1.55;color:var(--suave)}
+.mini-passos{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.mini-passos li{display:flex;align-items:center;gap:12px;font-size:14px;color:#33463e}
+.mini-passos span{flex:0 0 32px;height:32px;border-radius:10px;background:var(--amarelo);color:var(--verde-esc);display:flex;align-items:center;justify-content:center;font-weight:800}
+.so-pc{display:none}
+.so-pc-txt{display:none}@media (min-width:600px){.so-pc-txt{display:inline}}
+#dobraHorario>summary{display:none}#dobraHorario>.cartao{border:1.5px solid var(--linha);border-radius:14px}
+.atalho.montar{border-style:dashed}.atalho.montar strong{font-size:13px;color:var(--verde);text-decoration:underline}
+#calendario.cartao{box-shadow:none;border:1px solid var(--linha);border-radius:16px}
+.tela.duas>.cab{order:0}.tela.duas>.principal{order:1}.tela.duas>.lado{order:2}
+#telaEnviado{width:100%;max-width:560px;margin:0 auto}
+@media (min-width:900px){
+  .tela.duas{display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"cab cab" "principal lado";column-gap:32px;row-gap:22px;align-items:start}
+  .tela.duas>.cab{grid-area:cab}.tela.duas>.principal{grid-area:principal}.tela.duas>.lado{grid-area:lado;position:sticky;top:92px}
+  .so-pc{display:flex}
+  h1{font-size:32px!important}
+  .dia{height:56px;font-size:16px}
+  .etapas{max-width:560px}
+}
 .topo{display:flex;align-items:center;gap:12px}
 .topo img{width:56px;height:56px;object-fit:contain;border-radius:14px;background:#fff;padding:4px}
 .marca{font-size:20px;font-weight:800;letter-spacing:.5px;color:#0f3d30}
@@ -81,7 +110,7 @@ textarea.campo{height:88px;padding:12px 14px;resize:none}
 .regras{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:14px;background:#fff;border:1.5px solid var(--linha)}
 .regras b{font-size:14px;color:var(--verde-esc)}
 .regras ul{margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.45;color:#33463e}
-.empresa{max-width:480px;margin:0 auto;padding:16px 16px 28px;border-top:1px solid var(--linha);text-align:center;font-size:12px;line-height:1.6;color:#5b6e66}
+.empresa{padding:28px 20px 40px;border-top:1px solid var(--linha);text-align:center;font-size:13px;line-height:1.7;color:var(--suave)}
 .empresa a{color:var(--verde);font-weight:700}
 .dobra>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:0 16px;border-radius:14px;border:1.5px solid var(--linha);background:#fff;font-size:15px;font-weight:700;color:var(--verde);cursor:pointer}
 .dobra>summary::-webkit-details-marker{display:none}
@@ -107,19 +136,24 @@ textarea.campo{height:88px;padding:12px 14px;resize:none}
 </style>
 </head>
 <body>
+<header class="barra">
+  <div class="largura">
+    <a class="marca-link" href="../" aria-label="WIL EVENTOS — página inicial"><img src="../logo.png" alt=""><b>WIL EVENTOS</b></a>
+    <a class="botao-topo" id="zapTopo" href="https://wa.me/556192488447" target="_blank" rel="noopener"><span class="so-pc-txt">Dúvidas? </span>WhatsApp</a>
+  </div>
+</header>
 <main class="pagina">
-  <a class="topo" href="../" style="text-decoration:none;color:inherit" aria-label="WIL EVENTOS — página inicial">
-    <img src="../logo.png" alt="">
-    <div><div class="marca">WIL EVENTOS</div><div class="local">Espaço para eventos · Teresina-PI</div></div>
-  </a>
 
   <!-- 1. CALENDÁRIO -->
-  <section id="telaCalendario" class="tela">
+  <section id="telaCalendario" class="tela duas">
+    <div class="cab">
     <div class="etapas" aria-label="Passo 1 de 3"><small>Passo 1 de 3 · escolha a data</small><div class="barras"><i class="feito"></i><i></i><i></i></div></div>
     <div>
       <h1>Escolha a data do seu evento</h1>
       <p class="sub">Toque numa data livre, monte seu horário e veja o valor na hora. Sem cadastro.</p>
     </div>
+    </div>
+    <div class="principal">
     <div id="carregando" class="indisponivel"><b>Carregando a agenda…</b></div>
     <div id="indisponivel" class="indisponivel oculto">
       <b>Agenda em atualização</b>
@@ -140,16 +174,30 @@ textarea.campo{height:88px;padding:12px 14px;resize:none}
       </div>
     </div>
     <div class="rodape" id="atualizado"></div>
+    </div>
+    <aside class="lado so-pc">
+      <div class="cartao-lado">
+        <b>Como funciona</b>
+        <ol class="mini-passos"><li><span>1</span>Escolha uma data livre</li><li><span>2</span>Monte o horário e veja o valor</li><li><span>3</span>Receba o número do orçamento</li></ol>
+      </div>
+      <div class="cartao-lado">
+        <b>Garanta com o sinal</b>
+        <p>A data só fica sua depois do pagamento do sinal. Montar o orçamento não reserva a data.</p>
+      </div>
+    </aside>
   </section>
 
   <!-- 2. MONTE SEU HORÁRIO -->
-  <section id="telaHorario" class="tela oculto">
+  <section id="telaHorario" class="tela duas oculto">
+    <div class="cab">
     <button type="button" class="voltar" data-ir="telaCalendario"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Voltar ao calendário</button>
     <div class="etapas" aria-label="Passo 2 de 3"><small>Passo 2 de 3 · monte o horário</small><div class="barras"><i class="feito"></i><i class="feito"></i><i></i></div></div>
     <div style="display:flex;flex-direction:column;gap:6px">
       <h1 style="font-size:24px">Monte seu horário</h1>
       <div class="pilula" data-data-longa></div>
     </div>
+    </div>
+    <div class="principal">
     <div style="display:flex;flex-direction:column;gap:8px">
       <span style="font-size:13px;font-weight:700;color:#33463e">Horários mais pedidos</span>
       <div class="atalhos" id="atalhos"></div>
@@ -173,6 +221,9 @@ textarea.campo{height:88px;padding:12px 14px;resize:none}
       <div id="listaAdicionais"></div>
     </div>
     </details>
+    <details class="explica"><summary>Como o valor é calculado</summary><div style="line-height:1.6;padding-top:6px" id="explicaTxt"></div></details>
+    </div>
+    <aside class="lado">
     <div class="total" aria-live="polite">
       <small>Seu horário</small>
       <div style="font-size:20px;font-weight:800"><span id="horarioTxt"></span> <span style="font-size:14px;font-weight:600;color:#b9d3c7" id="duracaoTxt"></span></div>
@@ -180,34 +231,30 @@ textarea.campo{height:88px;padding:12px 14px;resize:none}
       <small id="contaTxt"></small>
       <div class="regra oculto" id="regraTxt"></div>
     </div>
-    <details class="explica"><summary>Como o valor é calculado</summary><div style="line-height:1.6;padding-top:6px" id="explicaTxt"></div></details>
     <button type="button" class="botao" id="btnContinuar">Continuar</button>
     <div class="aviso">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#005335" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:1px"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
       <div><b>Montagem incluída:</b> espaço liberado 3h antes do início (<span id="montagemTxt"></span>). Precisa de mais tempo ou de montar na noite anterior? Fale com a gente: dependendo da agenda, liberamos.</div>
     </div>
     <div class="nota">Valor estimado. A confirmação vem no orçamento.</div>
+    </aside>
   </section>
 
   <!-- 3. DADOS -->
   <section id="telaForm" class="oculto">
-    <form id="form" novalidate class="tela">
+    <form id="form" novalidate class="tela duas">
+      <div class="cab">
       <button type="button" class="voltar" data-ir="telaHorario"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Voltar ao horário</button>
       <div class="etapas" aria-label="Passo 3 de 3"><small>Passo 3 de 3 · seus dados</small><div class="barras"><i class="feito"></i><i class="feito"></i><i class="feito"></i></div></div>
       <div style="display:flex;flex-direction:column;gap:6px">
         <h1 style="font-size:24px">Seus dados</h1>
         <div class="pilula" data-data-longa></div>
       </div>
+      </div>
+      <aside class="lado">
       <div class="resumo">
         <div style="min-width:0"><b id="resumoNome"></b><span id="resumoHorario"></span></div>
         <button type="button" class="botao claro" data-ir="telaHorario" style="min-height:44px;padding:0 12px;flex:0 0 auto">Alterar</button>
-      </div>
-      <p class="sub" style="margin:0">Para o orçamento, só pedimos seu nome e WhatsApp. CPF e endereço ficam para o contrato, se você decidir fechar.</p>
-      <div class="form">
-        <div class="inteiro"><label for="nome">Nome e sobrenome *</label><input id="nome" class="campo" type="text" autocomplete="name" maxlength="80"><p class="msg oculto"></p></div>
-        <div class="inteiro"><label for="telefone">WhatsApp *</label><input id="telefone" class="campo" type="tel" inputmode="numeric" autocomplete="tel" maxlength="15" placeholder="(86) 90000-0000"><p class="msg oculto"></p></div>
-        <div class="inteiro"><label for="tipo">Tipo de evento *</label><input id="tipo" class="campo" type="text" maxlength="60" placeholder="Aniversário, casamento, confraternização…"><p class="msg oculto"></p></div>
-        <div class="inteiro"><label for="obs">Observações</label><textarea id="obs" class="campo" maxlength="300" placeholder="Algo que devemos saber?"></textarea></div>
       </div>
       <div class="regras">
         <b>Como funciona a reserva</b>
@@ -221,6 +268,16 @@ textarea.campo{height:88px;padding:12px 14px;resize:none}
       <div id="resumoErro" class="resumo-erro oculto" role="alert"></div>
       <button type="submit" class="botao"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Gerar meu orçamento</button>
       <div class="nota">Seu nome e WhatsApp vão protegidos e só a equipe do WIL EVENTOS vê. <a href="../privacidade/" style="color:var(--verde);font-weight:700">Política de privacidade</a></div>
+      </aside>
+      <div class="principal">
+      <p class="sub" style="margin:0">Para o orçamento, só pedimos seu nome e WhatsApp. CPF e endereço ficam para o contrato, se você decidir fechar.</p>
+      <div class="form">
+        <div class="inteiro"><label for="nome">Nome e sobrenome *</label><input id="nome" class="campo" type="text" autocomplete="name" maxlength="80"><p class="msg oculto"></p></div>
+        <div class="inteiro"><label for="telefone">WhatsApp *</label><input id="telefone" class="campo" type="tel" inputmode="numeric" autocomplete="tel" maxlength="15" placeholder="(86) 90000-0000"><p class="msg oculto"></p></div>
+        <div class="inteiro"><label for="tipo">Tipo de evento *</label><input id="tipo" class="campo" type="text" maxlength="60" placeholder="Aniversário, casamento, confraternização…"><p class="msg oculto"></p></div>
+        <div class="inteiro"><label for="obs">Observações</label><textarea id="obs" class="campo" maxlength="300" placeholder="Algo que devemos saber?"></textarea></div>
+      </div>
+      </div>
     </form>
   </section>
 
@@ -234,7 +291,7 @@ textarea.campo{height:88px;padding:12px 14px;resize:none}
     <div class="links-fim"><button type="button" class="link" id="btnPdf">Baixar em PDF</button><span aria-hidden="true">·</span><button type="button" class="link" id="btnNova">Ver o calendário de novo</button></div>
   </section>
 </main>
-<footer class="empresa">WIL EVENTOS · CNPJ 50.135.850/0001-75<br>Espaço para eventos · Teresina-PI<br><a href="../privacidade/">Política de privacidade</a></footer>
+<footer class="empresa">WIL EVENTOS · CNPJ 50.135.850/0001-75<br>Avenida Giovane Prado, 4066 · Satélite · Teresina-PI<br>WhatsApp (61) 99248-8447 · <a href="../privacidade/">Política de privacidade</a></footer>
 
 <script src="../precos.js"></script>
 <script src="../campos.js"></script>
@@ -322,19 +379,27 @@ textarea.campo{height:88px;padding:12px 14px;resize:none}
   // ---------- Monte seu horário ----------
   function desenharHorario(){
     var maxIni=cfg.limiteFim-cfg.duracaoMinima, minFim=ini+cfg.duracaoMinima, c=P.calcular(cfg,ini,fim);
-    var dh=$('dobraHorario'); if(dh&&!dh.open&&!cfg.atalhos.some(function(x){return x.ini===ini&&x.fim===fim;})) dh.open=true;
+    
     var nx=cfg.adicionais.reduce(function(t,x){return t+(qtd[x.nome]||0);},0); if($('qtdExtras')) $('qtdExtras').textContent=nx?nx+(nx===1?' item':' itens'):'';
     var box=$('atalhos'); box.textContent='';
-    cfg.atalhos.forEach(function(a){
+    // Só os dois horários prontos mais em conta; o terceiro é "Montar meu horário", sem valor (o dia inteiro não assusta logo de cara).
+    var vis=cfg.atalhos.map(function(a){return {a:a,t:P.calcular(cfg,a.ini,a.fim).total};}).sort(function(x,y){return x.t-y.t;}).slice(0,2).sort(function(x,y){return x.a.ini-y.a.ini;}).map(function(o){return o.a;});
+    var noPronto=vis.some(function(a){return a.ini===ini&&a.fim===fim;});
+    var dh=$('dobraHorario'); if(dh&&!dh.open&&!noPronto) dh.open=true;
+    vis.forEach(function(a){
       var b=document.createElement('button'); b.type='button'; b.className='atalho';
       b.setAttribute('aria-pressed',String(a.ini===ini&&a.fim===fim));
       var t1=document.createElement('b'); t1.textContent=a.nome;
       var t2=document.createElement('span'); t2.textContent=P.hh(a.ini)+'–'+P.hh(a.fim);
       var t3=document.createElement('strong'); t3.textContent=P.brl(P.calcular(cfg,a.ini,a.fim).total);
       b.appendChild(t1); b.appendChild(t2); b.appendChild(t3);
-      b.addEventListener('click',function(){ini=a.ini;fim=a.fim;desenharHorario();});
+      b.addEventListener('click',function(){ini=a.ini;fim=a.fim;$('dobraHorario').open=false;desenharHorario();});
       box.appendChild(b);
     });
+    var mm=document.createElement('button'); mm.type='button'; mm.className='atalho montar'; mm.setAttribute('aria-pressed',String(!noPronto));
+    mm.innerHTML='<b>Montar o seu</b><span>início e fim</span><strong>escolher</strong>';
+    mm.addEventListener('click',function(){var d=$('dobraHorario'); d.open=true; d.scrollIntoView({block:'nearest',behavior:'smooth'});});
+    box.appendChild(mm);
     $('iniTxt').textContent=P.hh(ini); $('fimTxt').textContent=P.hh(fim);
     $('iniMenos').disabled=ini<=cfg.limiteInicio; $('iniMais').disabled=ini>=maxIni;
     $('fimMenos').disabled=fim<=minFim; $('fimMais').disabled=fim>=cfg.limiteFim;
