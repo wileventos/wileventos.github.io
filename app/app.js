@@ -13,7 +13,7 @@ const hojeISO = () => { const d = new Date(); return new Date(d.getTime() - d.ge
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 const SEMANA = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
 
-const estado = { nuvem: null, usuario: null, chave: null, empresa: {}, eventos: [], pendentes: [], doCache: false, tela: 'hoje', diaSel: null, mesCal: null, pararEventos: null, pararPendentes: null, precos: null, carregou: false };
+const estado = { nuvem: null, usuario: null, chave: null, empresa: {}, eventos: [], pendentes: [], doCache: false, tela: 'hoje', diaSel: null, mesCal: null, pararEventos: null, pararPendentes: null, precos: null, carregou: false, site: [], siteStatus: {}, pararSite: null, pararStatus: null };
 
 function mostrar(html, titulo = 'WIL EVENTOS', voltar = null, sub = '') {
   $('#tela').innerHTML = html; $('#titulo').textContent = titulo; $('#subtitulo').textContent = sub;
@@ -40,7 +40,7 @@ async function iniciar() {
     await comecar();
   });
 }
-function pararOuvintes() { estado.pararEventos?.(); estado.pararPendentes?.(); estado.pararEventos = estado.pararPendentes = null; }
+function pararOuvintes() { estado.pararEventos?.(); estado.pararPendentes?.(); estado.pararSite?.(); estado.pararStatus?.(); estado.pararEventos = estado.pararPendentes = estado.pararSite = estado.pararStatus = null; }
 
 function telaLogin(erro = '') {
   mostrar(`<div class="cartao"><h2 style="margin-top:0">Entrar</h2>${erro ? aviso('erro', erro) : ''}
@@ -88,6 +88,8 @@ async function comecar() {
     atualizarRede(); redesenhar();
   }, (e) => { mostrar(aviso('erro', 'A nuvem recusou o acesso desta conta: ' + (e.message || e))); });
   estado.pararPendentes = estado.nuvem.ouvirLancamentosPendentes((l) => { estado.pendentes = l; redesenhar(); }, () => {});
+  ouvirSite();
+  if (location.hash === '#nao-chegaram') estado.tela = 'hoje';
   irPara(estado.tela);
 }
 function redesenhar() { if (['hoje', 'agenda', 'mais'].includes(estado.tela)) irPara(estado.tela); else if (estado.tela.startsWith('evento:')) telaEvento(estado.tela.slice(7)); }
@@ -137,6 +139,66 @@ const kpi = (r, v, s, k = '') => `<div class="kpi ${k}"><span>${r}</span><b>${v}
 
 function dataLonga() { const s = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }); return s.charAt(0).toUpperCase() + s.slice(1); }
 function resumoDia(nSemana, nAtraso) { return [nSemana ? `${nSemana} ${nSemana === 1 ? 'evento' : 'eventos'} nesta semana` : 'semana sem eventos', nAtraso ? `${nAtraso} ${nAtraso === 1 ? 'saldo atrasado' : 'saldos atrasados'}` : 'nada atrasado'].join(' · ').replace(/^./, c => c.toUpperCase()); }
+// ---------- Orçamentos do site que não chegaram no WhatsApp ----------
+const abertosSite = {}; let privadaSite = null;
+async function abrirSite(doc) {
+  if (abertosSite[doc.id]) return abertosSite[doc.id];
+  if (!privadaSite) { const cfg = await estado.nuvem.lerConfig('cripto'); if (!cfg?.privadaSite) return null; privadaSite = await decifrar(cfg.privadaSite, estado.chave); }
+  const d = await window.WilCriptoPublica.abrir(doc.pacote, privadaSite);
+  return (abertosSite[doc.id] = { codigo: doc.id, data: doc.data, total: doc.total, criadoEm: doc.criadoEm, cliente: d.cliente || 'Cliente', telefone: d.telefone || '', resumo: d.resumo || '' });
+}
+function ouvirSite() {
+  if (!estado.nuvem.ouvirOrcamentosSite || !window.WilAvisos) return;
+  const desde = new Date(Date.now() - window.WilAvisos.REGRAS.guardaDias * 86400000).toISOString();
+  estado.pararSite = estado.nuvem.ouvirOrcamentosSite(desde, async (docs) => {
+    const l = []; for (const d of docs) { try { const a = await abrirSite(d); if (a) l.push(a); } catch (_e) {} }
+    estado.site = l; redesenhar();
+  }, () => {});
+  estado.pararStatus = estado.nuvem.ouvirStatusSite((docs) => { estado.siteStatus = Object.fromEntries(docs.map(d => [d.id, d])); redesenhar(); }, () => {});
+}
+function siteNaoChegaram() { const agora = Date.now(); return estado.site.filter(o => window.WilAvisos.naoChegou(o, estado.siteStatus[o.codigo], agora)).sort((a, b) => a.criadoEm.localeCompare(b.criadoEm)); }
+function haQuanto(iso) { const m = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60000)); if (m < 60) return `há ${m} min`; const h = Math.round(m / 60); if (h < 24) return `há ${h} h`; const d = Math.round(h / 24); return d === 1 ? 'ontem' : `há ${d} dias`; }
+function textoChamar(o) { const nome = String(o.cliente || '').split(' ')[0]; return `Oi, ${nome}! Aqui é a Wil, do WIL EVENTOS. Vi que você montou um orçamento no nosso site para o dia ${br(o.data)} (nº ${o.codigo}). Posso te ajudar a garantir a data?`; }
+function cartaoSite() {
+  const l = siteNaoChegaram(); if (!l.length) return '';
+  return `<div class="cartao alerta" id="nao-chegaram"><h2>Orçamentos do site que não chegaram</h2><div class="s">O cliente montou mas não mandou no WhatsApp. Chame e depois toque em "Já falei".</div>
+    ${l.map(o => `<div class="site-linha"><div class="info"><b>${esc(o.cliente)}</b><small>${esc(br(o.data))} · ${esc(brl(o.total))} · ${esc(o.codigo)} · feito ${esc(haQuanto(o.criadoEm))}</small></div>
+    <div class="bts"><button class="zap" data-zap="${esc(o.codigo)}">Chamar no WhatsApp</button><button class="ok" data-falei="${esc(o.codigo)}">Já falei com o cliente</button></div></div>`).join('')}</div>`;
+}
+function ligarSite() {
+  document.querySelectorAll('[data-zap]').forEach(b => b.onclick = () => { const o = abertosSite[b.dataset.zap]; if (!o) return; let t = String(o.telefone).replace(/\D/g, ''); if (t.length <= 11) t = '55' + t; location.href = `https://wa.me/${t}?text=${encodeURIComponent(textoChamar(o))}`; });
+  document.querySelectorAll('[data-falei]').forEach(b => b.onclick = async () => {
+    const c = b.dataset.falei; b.disabled = true; b.textContent = 'Salvando…';
+    estado.siteStatus[c] = { estado: 'falado' }; try { await estado.nuvem.marcarStatusSite(c, 'falado'); } catch (_e) {}
+    toast('Anotado. Os avisos desse orçamento param.'); redesenhar();
+  });
+}
+// Avisos no celular (mesmo com o app fechado). O robô manda; aqui só pedimos a permissão e guardamos o "endereço" do aparelho.
+function avisosSuportados() { return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window; }
+function cartaoAvisos(pequeno) {
+  if (!avisosSuportados()) return pequeno ? '' : `<div class="cartao"><h2>Avisos no celular</h2><div class="s">Este celular não aceita avisos pelo navegador. No iPhone, adicione o app à Tela de Início e abra por lá.</div></div>`;
+  if (Notification.permission === 'granted' && localStorage.getItem('wil-avisos') === 'ok') return pequeno ? '' : `<div class="cartao"><h2>Avisos no celular</h2><div class="linha"><span>Orçamentos que não chegaram</span><b>ligados</b></div><div class="s">${esc(window.WilAvisos?.textoHorario() || '')}, a cada 3 horas, até alguém tocar em "Já falei".</div></div>`;
+  if (Notification.permission === 'denied') return pequeno ? '' : `<div class="cartao"><h2>Avisos no celular</h2><div class="s">Os avisos foram bloqueados neste celular. Libere nas configurações do navegador para o site wileventos.com.br.</div></div>`;
+  return `<div class="cartao"><h2>Ligar avisos</h2><div class="s">Receba um aviso quando um cliente montar orçamento no site e não mandar no WhatsApp.</div><button class="btn" id="ligarAvisos">Ligar avisos</button></div>`;
+}
+async function ligarAvisos() {
+  const b = $('#ligarAvisos'); if (!b) return;
+  b.onclick = async () => {
+    b.disabled = true; b.textContent = 'Ligando…';
+    try {
+      if (await Notification.requestPermission() !== 'granted') { toast('Sem permissão, os avisos não chegam'); return redesenhar(); }
+      const cfg = await estado.nuvem.lerConfig('avisos');
+      if (!cfg?.chavePublica) { toast('Avisos ainda não estão prontos na nuvem'); return redesenhar(); }
+      const reg = await navigator.serviceWorker.ready;
+      const pad = '='.repeat((4 - cfg.chavePublica.length % 4) % 4), raw = atob((cfg.chavePublica + pad).replace(/-/g, '+').replace(/_/g, '/'));
+      const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: Uint8Array.from(raw, c => c.charCodeAt(0)) });
+      await estado.nuvem.salvarAvisos(JSON.stringify(sub));
+      localStorage.setItem('wil-avisos', 'ok'); toast('Avisos ligados neste celular');
+    } catch (e) { toast('Não foi possível ligar os avisos'); }
+    redesenhar();
+  };
+}
+
 function telaHoje() {
   const h = hojeISO(), f7 = somaDias(h, 6), f30 = somaDias(h, 30);
   const semana = estado.eventos.filter(e => confirmado(e) && e.data >= h && e.data <= f7);
@@ -147,11 +209,12 @@ function telaHoje() {
   const soma = (l) => l.reduce((s, e) => s + saldoDe(e), 0);
   const linhaDeve = (ev) => { const v = vencDe(ev), at = v && v < h; return `<div class="deslize" data-deve="${esc(ev.id)}"><div class="acoes"><button class="pg" data-acao="pagar">Registrar<br>pagamento</button><button class="zp" data-acao="zap">WhatsApp</button></div><div class="frente"><button class="ev" data-ev="${esc(ev.id)}"><div class="info"><div class="nome">${esc(ev.pessoal.cliente || 'Cliente')}</div><div class="sub">${at ? 'venceu ' : 'vence '}${br(v).slice(0, 5)}</div></div>${at ? '<span class="selo deve">atrasado</span>' : ''}<b style="font-size:14px;${at ? 'color:var(--verm)' : ''}">${brl(saldoDe(ev))}</b></button></div></div>`; };
   const d = new Date(); const sub = d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
-  mostrar(`<div class="kpis">${kpi('Esta semana', `${semana.length} ${semana.length === 1 ? 'evento' : 'eventos'}`, semana.map(e => SEMANA[new Date(e.data + 'T12:00:00').getDay()]).join(', ') || 'semana livre', 'dest')}${kpi('A receber 30 dias', brl(soma(r30)), `${r30.length} ${r30.length === 1 ? 'evento' : 'eventos'}`)}${kpi('Atrasados', brl(soma(atr)), `${atr.length} ${atr.length === 1 ? 'evento' : 'eventos'}`, atr.length ? 'mal' : '')}${kpi('Orçamentos', String(orc.length), orc.length ? 'aguardando resposta' : 'nenhum aberto')}</div>
+  mostrar(cartaoSite() + (estado.site.length && siteNaoChegaram().length ? cartaoAvisos(true) : '') + `<div class="kpis">${kpi('Esta semana', `${semana.length} ${semana.length === 1 ? 'evento' : 'eventos'}`, semana.map(e => SEMANA[new Date(e.data + 'T12:00:00').getDay()]).join(', ') || 'semana livre', 'dest')}${kpi('A receber 30 dias', brl(soma(r30)), `${r30.length} ${r30.length === 1 ? 'evento' : 'eventos'}`)}${kpi('Atrasados', brl(soma(atr)), `${atr.length} ${atr.length === 1 ? 'evento' : 'eventos'}`, atr.length ? 'mal' : '')}${kpi('Orçamentos', String(orc.length), orc.length ? 'aguardando resposta' : 'nenhum aberto')}</div>
     <div class="cartao"><h2>Quem ainda deve</h2>${devem.length ? `<div class="lista">${devem.slice(0, 6).map(linhaDeve).join('')}</div><div class="dica">Arraste um nome para a esquerda para cobrar ou registrar pagamento</div>` : '<div class="sub">Ninguém devendo.</div>'}</div>
     <div class="cartao"><h2>Próximos eventos</h2><div class="lista">${prox.map(e => cartaoEvento(e)).join('') || '<div class="sub">Nenhum evento a partir de hoje.</div>'}</div></div>`,
     dataLonga(), null, resumoDia(semana.length, atr.length));
-  ligarCartoes(); ligarDeslize();
+  ligarCartoes(); ligarDeslize(); ligarSite(); ligarAvisos();
+  if (location.hash === '#nao-chegaram') { $('#nao-chegaram')?.scrollIntoView(); history.replaceState(null, '', location.pathname); }
 }
 function ligarDeslize() {
   document.querySelectorAll('.deslize').forEach(el => {
@@ -233,6 +296,7 @@ function telaCodigo(erro = '') {
         const pessoal = await cifrar({ cliente: d.cliente, telefone: d.telefone, resumo: d.resumo }, estado.chave);
         const r = estado.nuvem.pedirReserva({ tipo: 'orcamento', numeroOrcamento: codigo, data: doc.data, total: doc.total, pessoal });
         r.enviado?.catch?.(() => {});
+        try { estado.nuvem.marcarStatusSite?.(codigo, 'recebido')?.catch?.(() => {}); } catch (_e) {}
         toast(`Orçamento ${codigo} enviado ao sistema`); irPara('hoje');
       };
     } catch (e) { telaCodigo('Não foi possível abrir o orçamento: ' + (e.message || e)); }
@@ -247,9 +311,10 @@ function telaMais() {
     <div class="cartao"><h2>Conta</h2><div class="linha"><span>Conta</span><b>${esc(estado.usuario?.email || '')}</b></div>
     <div class="linha"><span>Eventos no celular</span><b>${estado.eventos.length}</b></div>
     <div class="linha"><span>Pagamentos esperando o PC</span><b>${estado.pendentes.length}</b></div></div>
+    ${cartaoAvisos(false)}
     <button class="btn sec" id="esquecer">Esquecer a frase-chave neste celular</button>
     <button class="btn sec" id="sair">Sair</button>`, 'Mais', null, 'A receber e sua conta');
-  ligarCartoes();
+  ligarCartoes(); ligarAvisos();
   $('#sair').onclick = async () => { await apagarChave(); estado.nuvem.sair(); };
   $('#esquecer').onclick = async () => { await apagarChave(); estado.chave = null; pararOuvintes(); telaFrase(); };
 }
