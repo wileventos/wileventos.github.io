@@ -17,6 +17,7 @@ export async function criarNuvem(config) {
     ouvirLancamentosPendentes: (cb, erro) => fb.onSnapshot(fb.query(fb.collection(db, `${raiz}/lancamentos`), fb.where('importado', '==', false)), s => cb(lista(s)), erro),
     // Sem internet, a gravação fica na fila do aparelho: devolve o id na hora e a promessa "enviado" depois.
     lancarPagamento: (p) => { const ref = fb.doc(fb.collection(db, `${raiz}/lancamentos`)); return { id: ref.id, enviado: fb.setDoc(ref, { ...p, origem: 'celular', criadoPor: auth.currentUser.uid, criadoEm: new Date().toISOString(), importado: false }) }; },
+    lerOrcamentoSite: async (codigo) => { const s = await fb.getDoc(fb.doc(db, `${raiz}/orcamentosSite/${codigo}`)); return s.exists() ? s.data() : null; },
     pedirReserva: (p) => { const ref = fb.doc(fb.collection(db, `${raiz}/pedidos`)); return { id: ref.id, enviado: fb.setDoc(ref, { ...p, criadoPor: auth.currentUser.uid, criadoEm: new Date().toISOString(), importado: false }) }; }
   };
 }

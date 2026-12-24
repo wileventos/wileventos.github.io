@@ -21,7 +21,9 @@
       { nome: 'Diurno', ini: 9, fim: 19 },
       { nome: 'Noturno', ini: 19, fim: 26 },
       { nome: 'Dia inteiro', ini: 9, fim: 26 }
-    ]
+    ],
+    // Itens extras que o cliente pode somar no orçamento do site (nome e valor por unidade).
+    adicionais: []
   };
 
   function inteiro(v, min, max, padrao) {
@@ -57,6 +59,9 @@
       return { nome: String(a && a.nome || '').replace(/[<>]/g, '').trim().slice(0, 20), ini: inteiro(a && a.ini, 0, 30, -1), fim: inteiro(a && a.fim, 0, 30, -1) };
     }).filter(function (a) { return a.nome && a.ini >= 0 && a.fim > a.ini; }) : [];
     c.atalhos = atalhos.length ? atalhos : JSON.parse(JSON.stringify(PADRAO.atalhos));
+    c.adicionais = Array.isArray(p.adicionais) ? p.adicionais.slice(0, 8).map(function (a) {
+      return { nome: String(a && a.nome || '').replace(/[<>]/g, '').trim().slice(0, 30), valor: dinheiro(a && a.valor, -1) };
+    }).filter(function (a) { return a.nome && a.valor > 0; }) : [];
     if (c.limiteFim - c.limiteInicio < c.duracaoMinima || c.janelaFim <= c.janelaInicio) return JSON.parse(JSON.stringify(PADRAO));
     return c;
   }

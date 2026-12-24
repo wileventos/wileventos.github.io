@@ -190,13 +190,44 @@ function telaLancar() {
   const op = (id, ic, t, s) => `<button class="op" id="${id}"><span class="ic"><svg viewBox="0 0 24 24">${ic}</svg></span><span><b>${t}</b><small>${s}</small></span></button>`;
   mostrar(op('lancOrc', '<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h4"/>', 'Orçamento', 'Monta o orçamento, manda o PDF ao cliente e já salva no sistema')
     + op('lancPag', '<path d="M3 7h18v10H3z"/><circle cx="12" cy="12" r="2.5"/>', 'Pagamento', 'Registra um valor recebido de um cliente')
+    + op('lancCodigo', '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>', 'Orçamento do site', 'O cliente mandou um número WIL-…? Digite aqui')
     + op('lancReserva', '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M12 13v5M9.5 15.5h5"/>', 'Reserva rápida', 'Só a data e o cliente, sem PDF'), 'Lançar', null, 'O que você quer lançar?');
   $('#lancOrc').onclick = abrirOrcamento;
   $('#lancReserva').onclick = () => { estado.tela = 'reserva'; telaReserva(); };
+  $('#lancCodigo').onclick = () => telaCodigo();
   $('#lancPag').onclick = () => {
     const l = estado.eventos.filter(e => confirmado(e) && saldoDe(e) > 0.009).sort((a, b) => vencDe(a).localeCompare(vencDe(b)));
     mostrar(`<div class="cartao"><h2>De quem é o pagamento?</h2><div class="lista">${l.map(e => cartaoEvento(e, true)).join('') || '<div class="sub">Ninguém devendo.</div>'}</div></div>`, 'Pagamento', () => irPara('lancar'), 'Escolha o evento');
     document.querySelectorAll('[data-ev]').forEach(b => b.onclick = () => { estado.tela = 'evento:' + b.dataset.ev; telaPagar(b.dataset.ev); });
+  };
+}
+
+function telaCodigo(erro = '') {
+  mostrar(`${erro ? aviso('erro', erro) : ''}<div class="cartao"><h2>Orçamento feito pelo cliente</h2><div class="s">Digite o número que o cliente mandou no WhatsApp</div>
+    <input id="codigo" maxlength="12" placeholder="WIL-7K3QM" autocomplete="off" style="text-transform:uppercase;font-size:20px;letter-spacing:.06em">
+    <button class="btn" id="buscar">Buscar</button></div>`, 'Orçamento do site', () => irPara('lancar'), 'Ele vai para o computador já preenchido');
+  $('#buscar').onclick = async () => {
+    const codigo = window.WilCriptoPublica.normalizarCodigo($('#codigo').value);
+    if (!codigo) return telaCodigo('Confira o número: ele tem o formato WIL-7K3QM.');
+    $('#buscar').disabled = true; $('#buscar').textContent = 'Buscando…';
+    try {
+      const doc = await estado.nuvem.lerOrcamentoSite(codigo);
+      if (!doc) return telaCodigo(`Não encontrei o orçamento ${codigo}. Confira as letras com o cliente.`);
+      const cfg = await estado.nuvem.lerConfig('cripto');
+      if (!cfg?.privadaSite) return telaCodigo('O computador ainda não criou a chave do site. Abra o sistema no computador uma vez com internet.');
+      const privada = await decifrar(cfg.privadaSite, estado.chave);
+      const d = await window.WilCriptoPublica.abrir(doc.pacote, privada);
+      const linhas = String(d.resumo || '').split('\n').filter(l => /^(Data|Início|Término|Tipo de evento|Adicional|Total):/.test(l));
+      mostrar(`<div class="cartao"><h2>${esc(d.cliente || 'Cliente')}</h2><div class="s">Orçamento ${esc(codigo)} · ${esc(d.telefone || '')}</div>${linhas.map(l => { const [a, ...b] = l.split(':'); return `<div class="linha"><span>${esc(a)}</span><b>${esc(b.join(':').trim())}</b></div>`; }).join('')}</div>
+        <button class="btn" id="mandar">Mandar para o sistema</button><button class="btn sec" id="zapCli">Responder no WhatsApp</button>`, 'Orçamento ' + codigo, () => telaCodigo(), 'Confira e mande para o computador');
+      $('#zapCli').onclick = () => { let t = String(d.telefone || '').replace(/\D/g, ''); if (t.length <= 11) t = '55' + t; location.href = `https://wa.me/${t}?text=${encodeURIComponent(`Olá, ${String(d.cliente || '').split(' ')[0]}! Recebi seu orçamento ${codigo}. 😊`)}`; };
+      $('#mandar').onclick = async () => {
+        const pessoal = await cifrar({ cliente: d.cliente, telefone: d.telefone, resumo: d.resumo }, estado.chave);
+        const r = estado.nuvem.pedirReserva({ tipo: 'orcamento', numeroOrcamento: codigo, data: doc.data, total: doc.total, pessoal });
+        r.enviado?.catch?.(() => {});
+        toast(`Orçamento ${codigo} enviado ao sistema`); irPara('hoje');
+      };
+    } catch (e) { telaCodigo('Não foi possível abrir o orçamento: ' + (e.message || e)); }
   };
 }
 
