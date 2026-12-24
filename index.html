@@ -95,6 +95,9 @@ h2{font-size:26px;line-height:1.2}
 .preco b{display:block;font-size:17px;color:var(--verde-esc)}
 .preco span{font-size:14px;color:var(--suave)}
 .preco strong{font-size:20px;color:var(--verde-esc);white-space:nowrap}
+.preco.monte{text-decoration:none;border:1.5px dashed var(--verde);background:transparent}
+.preco.monte strong{font-size:17px;color:var(--verde)}
+.preco.monte:focus-visible{outline:3px solid #2b6cb0;outline-offset:3px}
 .nota{margin-top:14px;font-size:13px;line-height:1.55;color:var(--suave)}
 
 /* perguntas */
@@ -254,11 +257,11 @@ body{padding-bottom:84px}
   <section id="valores">
     <div class="largura">
       <h2>Horários e valores</h2>
-      <p class="sub">Os horários mais pedidos. Você também pode montar o seu.</p>
+      <p class="sub">Os horários mais pedidos, ou monte o seu.</p>
       <div class="precos" id="precos">
         <div class="preco"><div><b>Diurno</b><span>09h às 19h</span></div><strong>R$ 700,00</strong></div>
         <div class="preco"><div><b>Noturno</b><span>19h às 02h</span></div><strong>R$ 700,00</strong></div>
-        <div class="preco"><div><b>Dia inteiro</b><span>09h às 02h</span></div><strong>R$ 1.200,00</strong></div>
+        <a class="preco monte" href="agenda/"><div><b>Monte seu horário</b><span>Do seu jeito, entre 07h e 04h</span></div><strong>Montar →</strong></a>
       </div>
       <p class="nota" id="notaPrecos">Mínimo de 6 horas, entre 07h e 04h. Você ainda tem 3 horas antes do início para montar e decorar, sem custo.</p>
     </div>
@@ -331,8 +334,10 @@ body{padding-bottom:84px}
   var P=window.WilPrecos;
   fetch('agenda.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
     var cfg=P.normalizar(d&&d.precos), h=[];
-    cfg.atalhos.forEach(function(a){var c=P.calcular(cfg,a.ini,a.fim);h.push('<div class="preco"><div><b>'+a.nome+'</b><span>'+P.hh(a.ini)+' às '+P.hh(a.fim)+'</span></div><strong>'+P.brl(c.total)+'</strong></div>');});
-    if(h.length) document.getElementById('precos').innerHTML=h.join('');
+    // Só os dois horários prontos mais em conta; o terceiro cartão é "Monte seu horário", sem valor (não assusta com o preço do dia inteiro).
+    cfg.atalhos.map(function(a){return {a:a,t:P.calcular(cfg,a.ini,a.fim).total};}).sort(function(x,y){return x.t-y.t;}).slice(0,2)
+      .sort(function(x,y){return x.a.ini-y.a.ini;}).forEach(function(o){h.push('<div class="preco"><div><b>'+o.a.nome+'</b><span>'+P.hh(o.a.ini)+' às '+P.hh(o.a.fim)+'</span></div><strong>'+P.brl(o.t)+'</strong></div>');});
+    if(h.length){ var m=document.querySelector('#precos .monte'); m.querySelector('span').textContent='Do seu jeito, entre '+P.hh(cfg.limiteInicio)+' e '+P.hh(cfg.limiteFim); document.getElementById('precos').innerHTML=h.join('')+m.outerHTML; }
     var min=Math.min.apply(null,cfg.atalhos.map(function(a){return P.calcular(cfg,a.ini,a.fim).total;}).concat([cfg.valorMinimo]));
     document.getElementById('aPartir').textContent='R$ '+Math.round(min).toLocaleString('pt-BR');
     document.getElementById('notaPrecos').textContent='Mínimo de '+cfg.duracaoMinima+' horas, entre '+P.hh(cfg.limiteInicio)+' e '+P.hh(cfg.limiteFim)+'. Você ainda tem 3 horas antes do início para montar e decorar, sem custo.';
